@@ -1,224 +1,250 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3301 // PRIMUS</title>
-<style>
-:root{--bg:#030303;--pnl:#0a0a09;--txt:#d6d5ce;--mut:#5a5953;--gld:#c2a361;--bld:#b81d1d;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle,#0d0c0a,#020202);color:var(--txt);font-family:monospace;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;text-align:center;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.4) 50%);background-size:100% 3px;pointer-events:none;z-index:90}
-.top{width:100%;max-width:580px;display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);letter-spacing:2px;border-bottom:1px solid #181816;padding-bottom:8px}
-.bar{width:100%;max-width:580px;height:2px;background:#141412;margin-top:4px}
-.fill{height:100%;width:3.33%;background:linear-gradient(90deg,var(--bld),var(--gld));transition:width .6s var(--ease)}
-.wrap{max-width:540px;width:100%;margin:auto;padding:14px 0;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.wrap.out{opacity:0;transform:translateY(-6px)}
-.shake{animation:shk .35s var(--ease)}
-@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-.astro{width:96px;height:96px;margin:0 auto 10px}
-.cw{animation:cw 48s linear infinite;transform-origin:60px 60px}
-.ccw{animation:ccw 32s linear infinite;transform-origin:60px 60px}
-@keyframes cw{to{transform:rotate(360deg)}}@keyframes ccw{to{transform:rotate(-360deg)}}
-.glyph{font-family:Georgia,serif;font-size:2rem;color:var(--gld);margin-bottom:6px;text-shadow:0 0 12px rgba(194,163,97,.3);letter-spacing:3px}
-.hdr{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:3px;color:var(--gld);margin-bottom:10px}
-.qtxt{font-size:.86rem;line-height:1.65;margin-bottom:14px;white-space:pre-line}
-.cbox{border:1px solid #24231f;background:var(--pnl);padding:12px;font-size:.88rem;letter-spacing:2px;color:#a3a198;margin-bottom:14px;line-height:1.55;white-space:pre-line}
-.izone{display:none;margin-bottom:14px;padding:12px;border:1px dashed #333026;background:rgba(12,12,10,.9)}
-.wsvg{width:140px;height:140px;margin:0 auto 8px;display:block}
-.rot{transition:transform .5s var(--ease);transform-origin:75px 75px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:260px;margin:6px auto 10px;perspective:600px}
-.tile{aspect-ratio:1;border:1px solid #3a3830;background:#0e0e0c;color:var(--gld);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .45s var(--ease),background .25s;user-select:none}
-.tile.act{background:var(--gld);color:#000;box-shadow:0 0 12px var(--gld)}
-.tile.flp{transform:rotateY(180deg);border-color:var(--gld);background:#171510}
-.tile.flp span{transform:rotateY(180deg);display:inline-block}
-.igrp{display:flex;flex-direction:column;align-items:center;gap:10px}
-input{background:rgba(10,10,10,.85);border:none;border-bottom:1px solid var(--mut);color:var(--txt);font-family:inherit;font-size:1rem;text-align:center;padding:8px;width:240px;letter-spacing:4px;text-transform:uppercase;outline:none}
-input:focus{border-bottom-color:var(--gld)}
-button{background:transparent;border:1px solid var(--mut);color:var(--txt);font-family:inherit;font-size:.76rem;letter-spacing:2px;padding:8px 18px;cursor:pointer;transition:all .25s var(--ease)}
-button:hover,button:active{border-color:var(--gld);color:var(--gld);background:rgba(194,163,97,.08)}
-.rlink{display:none;margin-top:10px;font-size:.74rem;color:var(--gld);text-decoration:none;border-bottom:1px dotted var(--gld)}
-.stat{margin-top:10px;font-size:.75rem;letter-spacing:1.5px;min-height:18px;color:var(--bld)}
-.ftr{width:100%;max-width:580px;font-size:.68rem;letter-spacing:3px;color:#363530;border-top:1px solid #141412;padding-top:8px}
-.clue{color:#545044;font-weight:700}.bld{color:var(--bld);font-weight:700}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3301 // PRIMUS</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cloudflare.com"></script>
 </head>
 <body>
-<div class="top"><span id="ind">GERBANG 01 / XXX</span><span id="clk">00:00:00</span></div>
-<div class="bar"><div class="fill" id="pbar"></div></div>
-<div class="wrap" id="box">
-  <svg class="astro" viewBox="0 0 120 120" fill="none">
-    <circle cx="60" cy="60" r="56" stroke="#c2a361" stroke-width=".8" stroke-dasharray="2 3" class="cw"/>
-    <circle cx="60" cy="60" r="46" stroke="#45443e" stroke-width="1"/>
-    <polygon points="60,12 101,84 19,84" stroke="#d6d5ce" stroke-width=".9" class="ccw"/>
-    <polygon points="60,108 101,36 19,36" stroke="#c2a361" stroke-width=".8" opacity=".75" class="cw"/>
-    <rect x="41" y="41" width="38" height="38" transform="rotate(45 60 60)" stroke="#b81d1d" stroke-width=".8"/>
-    <circle cx="60" cy="60" r="5" fill="#c2a361"/>
-  </svg>
-  <div class="glyph" id="glp">◈</div>
-  <div class="hdr" id="ttl">I. INITIUM</div>
-  <div class="qtxt" id="txt"></div>
-  <div class="cbox" id="cph"></div>
-  <div class="izone" id="iz"></div>
-  <div class="igrp" id="inpArea">
-    <input type="text" id="ansIn" placeholder="MASUKKAN KUNCI" autocomplete="off">
-    <button type="button" onclick="chk()">VERIFIKASI SEGEL</button>
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="hud-top" data-sig="997">
+    <span id="gateCounter">GERBANG 01 / 50</span>
+    <span class="bomb-timer" id="bombTimer">DETONASI: 01:15.0</span>
   </div>
-  <a href="#" target="_blank" rel="noopener noreferrer" class="rlink" id="lnk"></a>
-  <div class="stat" id="st"></div>
-</div>
-<div class="ftr">ORDO PRIMUS // KODE ARSIP: <span class="clue">761</span> // 3301</div>
-<script>
-let cur=1,actx,wang=0,chr=0,mseq=[],umem=[],usp=[];
-setInterval(()=>document.getElementById('clk').innerText=new Date().toTimeString().split(' ')[0],1000);
-function snd(f1,f2,d=.9){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();const o1=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();o1.type='sine';o2.type='triangle';o1.frequency.setValueAtTime(f1,actx.currentTime);o2.frequency.setValueAtTime(f2,actx.currentTime);g.gain.setValueAtTime(.04,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o1.connect(g);o2.connect(g);g.connect(actx.destination);o1.start();o2.start();o1.stop(actx.currentTime+d);o2.stop(actx.currentTime+d)}catch(e){}}
-function err(m){snd(70,76,.6);if(navigator.vibrate)navigator.vibrate([90,40,90]);const b=document.getElementById('box');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const s=document.getElementById('st');s.style.color='#b81d1d';s.innerText=m}
-document.getElementById('ansIn').addEventListener('keypress',e=>{if(e.key==='Enter')chk()});
 
-const S={
-1:{g:"◈",t:"I. INITIUM // CAHAYA",q:"Terjemahkan biner di bawah menjadi kata Latin (3 huruf) yang berarti Cahaya.",c:"01001100 01010101 01011000",a:["TFVY"]},
-2:{g:"道",t:"II. AKSARA MANDARIN KUNO",q:"Aksara kuno di atas berarti 'Jalan Kebenaran Mutlak'. Telusuri arsip di bawah dan tulis pelafalan 3 hurufnya.",c:"無極而太極 — [ 3 HURUF ]",a:["VEFP","REF"],l:"https://en.wiktionary.org/wiki/%E9%81%93",lt:"[ BUKA ARSIP SEJARAH AKSARA: 道 ]"},
-3:{g:"⚠",t:"III. KETELITIAN MATA",q:"<span class='bld'>JANGAN</span> ketik angka 3301 di bawah ini.\nBaca ulang kalimat pertama dan ketik kata pertama yang berwarna merah darah.",c:"PERINTAH PALSU: KETIK 3301",a:["SkFOR0FO"]},
-4:{g:"ᚠ",t:"IV. RUNE ELDER FUTHARK",q:"Aksara Rune Jermanik kuno pertama di atas melambangkan kekayaan. Cari nama aslinya di arsip sejarah (4 huruf).",c:"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ — [ KARAKTER 1 ]",a:["RkVIVQ=="],l:"https://en.wikipedia.org/wiki/Elder_Futhark",lt:"[ BUKA SEJARAH RUNE ELDER FUTHARK ]"},
-5:{g:"⚙",t:"V. CAKRAM SANDI CAESAR",q:"Putar cakram hingga menggeser sandi 'LJQLV' mundur 3 langkah (+135°). Ketik kata Latin 'API' (5 huruf) yang terbuka.",c:"SANDI: L - J - Q - L - V",a:["SUdOSVM="],m:"w1"},
-6:{g:"☿",t:"VI. ALKIMIA LOGAM MULIA",q:"Logam murni yang tak pernah berkarat (Aurum). Masukkan Nomor Atom unsur tersebut.",c:"SIMBOL: Au // MASSA: 196.97",a:["Nzk="]},
-7:{g:"∑",t:"VII. BILANGAN PRIMA",q:"Sebutkan bilangan prima tepat ke-10 dalam urutan matematis.",c:"2, 3, 5, 7, 11, 13, 17, 19, 23, [ ? ]",a:["MTAz"]},
-8:{g:"ᮞᮥᮔ᮪ᮓ",t:"VIII. AKSARA NUSANTARA KUNO",q:"Terjemahkan aksara Prasasti Kawali di atas ke huruf Latin (5 huruf) lewat arsip di bawah.",c:"PRASASTI KAWALI // [ 5 HURUF ]",a:["U1VOREF="],l:"https://id.wikipedia.org/wiki/Aksara_Sunda_Baku",lt:"[ BUKA TABEL AKSARA SUNDA KUNO ]"},
-9:{g:"⌛",t:"IX. JAM ROMAWI KUNO",q:"Putar jarum jam Romawi kuno hingga menunjuk pukul 9 malam, lalu ketik simbol Romawinya (2 huruf).",c:"WAKTU RITUAL: PUKUL 21:00",a:["SVg="],m:"cr"},
-10:{g:"Ø",t:"X. PARADOKS KALKULASI",q:"Hitung dengan teliti:\n(3301 × 761) + (997 × 144) - (888 ÷ 4) × 0 = ?",c:"PERHATIKAN PRIORITAS OPERASI",a:["MA==","Tk9M"]},
-11:{g:"❖",t:"XI. MEMORI SPASIAL",q:"Tekan 'MULAI POLA', hafalkan urutan 4 simbol yang menyala emas, lalu tekan ulang secara berurutan.",c:"INGATAN ADALAH KUNCI",a:["T0s="],m:"mem"},
-12:{g:"☿",t:"XII. RACUN KAISAR KUNO",q:"Logam cair misterius di makam kaisar kuno (Hydrargyrum / Raksa). Masukkan 2 huruf lambang kimianya.",c:"NOMOR ATOM: 80",a:["SEc="]},
-13:{g:"π",t:"XIII. IDENTITAS EULER",q:"Selesaikan persamaan sakral analisis kompleks:\ne^(i·π) + 1 = ?",c:"KONSTANTA LINGKARAN & IMAGINER",a:["MA=="]},
-14:{g:"ΚΟΣΜΟΣ",t:"XIV. BAHASA YUNANI KUNO",q:"Transliterasikan kata Yunani kuno di atas ke huruf Latin (6 huruf) yang berarti alam semesta.",c:"Κ - Ο - Σ - Μ - Ο - Σ",a:["S09TTU9T","Q09TTU9T"],l:"https://en.wikipedia.org/wiki/Cosmos",lt:"[ BUKA ALFABET YUNANI KUNO ]"},
-15:{g:"👁",t:"XV. KARTU TAKDIR 3D",q:"Empat kartu tertutup diacak. Balik kartu satu per satu untuk menemukan simbol MATA.",c:"TEMUKAN PENGAWAS",a:["TUFUQQ=="],m:"crd"},
-16:{g:"⚓",t:"XVI. JEJAK DI BAWAH KAKIMU",q:"Periksa teks paling bawah layar ini dan masukkan 3 digit KODE ARSIP yang tersembunyi.",c:"PERIKSA TEPI BAWAH LAYAR",a:["NzYx"]},
-17:{g:"水",t:"XVII. ELEMEN MANDARIN KUNO",q:"Aksara Oracle Bone di atas melambangkan elemen Air. Tuliskan pelafalan Pinyin-nya (4 huruf).",c:"五行 — ELEMEN KEHIDUPAN",a:["U0hVSQ=="]},
-18:{g:"!",t:"XVIII. PERMUTASI LOGIKA",q:"Berapa banyak cara menyusun 5 artefak berbeda dalam satu baris lurus? Hitung nilai 5!",c:"5 × 4 × 3 × 2 × 1 = ?",a:["MTIw"]},
-19:{g:"⚛",t:"XIX. GAS MULIA",q:"Gas mulia nomor atom 18 yang namanya berasal dari kata Yunani 'argos' (malas). Masukkan 2 huruf simbolnya.",c:"GOLONGAN VIIIA",a:["QVI="]},
-20:{g:"☀",t:"XX. CAKRAM MATAHARI",q:"Putar cakram hingga jarum Matahari kembali ke puncak (360°), lalu ketik nama Latin Matahari (3 huruf).",c:"LUX ET VERITAS",a:["U09M"],m:"w2"},
-21:{g:"?",t:"XXI. KETELITIAN ALFABET",q:"Satu huruf hilang dari susunan 25 huruf alfabet di bawah. Huruf apakah itu?",c:"A B C D E F G H I J K L M N O P R S T U V W X Y Z",a:["UQ=="]},
-22:{g:"✠",t:"XXII. KOTAK AJAIB SATOR",q:"Prasasti batu kuno Pompeii yang terbaca sama dari 4 arah. Isi baris tengah yang hilang (5 huruf).",c:"S A T O R\nA R E P O\n[ ? ? ? ? ? ]\nO P E R A\nR O T A S",a:["VEVORVQ="]},
-23:{g:"◈",t:"XXIII. ILUSI PERSEPSI",q:"Jangan terkecoh kata yang tertulis. Sebutkan WARNA tampilan teks di dalam kotak bawah ini (5 huruf).",c:"B I R U",a:["TUVSQUg="]},
-24:{g:"𓂀",t:"XXIV. HIEROGLIF MESIR KUNO",q:"Simbol suci Mesir Kuno di atas melambangkan perlindungan dewa langit. Telusuri arsip sejarah di bawah (5 huruf).",c:"WEDJAT // MESIR KUNO",a:["SE9SVVM="],l:"https://en.wikipedia.org/wiki/Eye_of_Horus",lt:"[ BUKA SEJARAH HIEROGLIF MESIR KUNO ]"},
-25:{g:"⊞",t:"XXV. MATRIKS SPASIAL 4×4",q:"Aktifkan seluruh 4 sel pada DIAGONAL UTAMA (kiri atas ke kanan bawah) pada grid spasial di bawah.",c:"INDEKS: [0, 5, 10, 15]",a:["U1BBVElBTA=="],m:"sp"},
-26:{g:"🕛",t:"XXVI. JAM AKSARA TIONGHOA KUNO",q:"Putar jarum jam berangka aksara kuno hingga menunjuk puncak tertinggi (十二 / 12), lalu ketik angka Romawinya (3 huruf).",c:"SAAT GERBANG TERBUKA",a:["WElJ"],m:"ch"},
-27:{g:"ᛟ",t:"XXVII. RUNE WARISAN LELUHUR",q:"Karakter ke-24 Elder Futhark yang berarti tanah warisan leluhur (6 huruf).",c:"ELDER FUTHARK // AKHIR",a:["T1RIQUxB"]},
-28:{g:"☣",t:"XXVIII. AIR KERAS ALKIMIA",q:"Zat cair korosif 'Minyak Vitriol' (Asam Sulfat). Tuliskan rumus kimianya tanpa spasi (5 karakter).",c:"HIDROGEN + SULFUR + OKSIGEN",a:["SDJTTzQ="]},
-29:{g:"👁",t:"XXIX. JEBAKAN TERAKHIR",q:"Selamat mencapai gerbang ke-30... Tunggu, benarkah? Periksa indikator nomor gerbang di pojok kiri atas dan masukkan angkanya.",c:"JANGAN PERCAYA TEKS INI",a:["Mjk="]},
-30:{g:"◈ 3301 ◈",t:"XXX. GERBANG AKHIR // PRIMUS",q:"Satu langkah terakhir. Tuliskan kata Latin yang berarti 'YANG PERTAMA' sesuai nama arsip ini (6 huruf).",c:"3301 - [ ? ? ? ? ? ? ]",a:["UFJJTVVT"]}
-};
-function mkClk(lb){
-  let m='';
-  for(let i=0;i<12;i++){
-    const a=(i*30-90)*(Math.PI/180),x=75+56*Math.cos(a),y=75+56*Math.sin(a)+4;
-    m+=`<text x="${x}" y="${y}" fill="#c2a361" font-size="9" text-anchor="middle" font-family="Georgia,serif">${lb[i]}</text>`;
-  }
-  return `<svg class="wsvg" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="#080807" stroke="#c2a361" stroke-width="1.2"/><circle cx="75" cy="75" r="44" fill="none" stroke="#333026" stroke-width=".8" stroke-dasharray="2 2"/>${m}<g id="chand" class="rot"><line x1="75" y1="75" x2="75" y2="28" stroke="#b81d1d" stroke-width="2.2" stroke-linecap="round"/><polygon points="75,22 71,31 79,31" fill="#b81d1d"/></g><circle cx="75" cy="75" r="4" fill="#c2a361"/></svg><button type="button" onclick="stpClk()">PUTAR JARUM JAM (+1)</button>`;
-}
+  <div class="stage-container" id="hudCard">
+    <div class="aspect-tag" id="aspectLabel">ASPEK: KRIPTOGRAFI</div>
+    <div class="gate-title" id="gateTitle">01 // INITIUM</div>
+    <div class="question-body" id="questionText"></div>
+    <div class="data-matrix" id="matrixBox"></div>
+    <div class="wire-panel" id="wirePanel"></div>
 
-function go(n){
-  const w=document.getElementById('box');
-  w.classList.add('out');
-  setTimeout(()=>{ld(n);w.classList.remove('out');},300);
-}
+    <div class="control-row" id="inputControls">
+      <input type="text" id="decoyInput" class="decoy-input" placeholder="VERIFIKASI CEPAT (JANGAN ISI)" autocomplete="off" />
+      <input type="text" id="mainInput" placeholder="MASUKKAN KUNCI SEGEL" autocomplete="off" />
+      <button type="button" class="btn-action" onclick="verifyGate()">EKSEKUSI KUNCI</button>
+    </div>
 
-function ld(n){
-  const s=S[n];
-  document.getElementById('ind').innerText=`GERBANG ${String(n).padStart(2,'0')} / XXX`;
-  document.getElementById('pbar').style.width=`${(n/30)*100}%`;
-  document.getElementById('glp').innerText=s.g;
-  document.getElementById('ttl').innerText=s.t;
-  document.getElementById('txt').innerHTML=s.q;
-  document.getElementById('cph').innerHTML=s.c;
-  document.getElementById('ansIn').value='';
-  document.getElementById('st').innerText='';
-  const lk=document.getElementById('lnk');
-  if(s.l){lk.href=s.l;lk.innerText=s.lt;lk.style.display='inline-block';}else lk.style.display='none';
-  const z=document.getElementById('iz');
-  z.innerHTML='';z.style.display='none';wang=0;chr=0;
+    <div class="status-line" id="statusMsg"></div>
+    <div class="micro-note">PENGAWASAN AKTIF // KESALAHAN MEMOTONG 12 DETIK</div>
+  </div>
 
-  if(s.m==='w1'||s.m==='w2'){
-    z.style.display='block';
-    z.innerHTML=`<svg class="wsvg" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#080807" stroke="#c2a361" stroke-width="1.2"/><polygon points="75,4 71,12 79,12" fill="#b81d1d"/><g id="drot" class="rot"><circle cx="75" cy="75" r="52" fill="none" stroke="#5a5953" stroke-width="1" stroke-dasharray="4 4"/><line x1="75" y1="15" x2="75" y2="35" stroke="#c2a361" stroke-width="2.5"/></g><text id="wlbl" x="75" y="80" fill="#c2a361" font-size="13" text-anchor="middle">0°</text></svg><button type="button" onclick="stpW('${s.m}')">PUTAR CAKRAM (+45°)</button>`;
-  }else if(s.m==='cr'){
-    z.style.display='block';
-    z.innerHTML=mkClk(['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']);
-  }else if(s.m==='ch'){
-    z.style.display='block';
-    z.innerHTML=mkClk(['十二','一','二','三','四','五','六','七','八','九','十','十一']);
-  }else if(s.m==='mem'){
-    mseq=[];umem=[];z.style.display='block';
-    z.innerHTML=`<div class="g4"><div class="tile" id="mt0" onclick="tMem(0)">ᚠ</div><div class="tile" id="mt1" onclick="tMem(1)">道</div><div class="tile" id="mt2" onclick="tMem(2)">𓂀</div><div class="tile" id="mt3" onclick="tMem(3)">Φ</div></div><button type="button" onclick="stMem()">MULAI POLA MEMORI</button>`;
-  }else if(s.m==='crd'){
-    z.style.display='block';
-    const ic=['☠','⚔','👁','⚖'].sort(()=>Math.random()-.5);
-    z.innerHTML=`<div class="g4">${ic.map(x=>`<div class="tile" onclick="fCrd(this,'${x}')">?</div>`).join('')}</div>`;
-  }else if(s.m==='sp'){
-    usp=[];z.style.display='block';let c='';
-    for(let i=0;i<16;i++)c+=`<div class="tile" id="sp${i}" onclick="tSp(${i})">·</div>`;
-    z.innerHTML=`<div class="g4">${c}</div>`;
-  }
-}
+  <div class="hud-bottom">
+    <span>3301 // PRIMUS</span>
+    <span id="rotTelemetry">ROT: 0.00 | 0.00</span>
+  </div>
 
-function stpW(t){
-  wang=(wang+45)%360;
-  document.getElementById('drot').style.transform=`rotate(${wang}deg)`;
-  snd(300+wang,420,.2);
-  document.getElementById('wlbl').textContent=t==='w1'?(wang===135?'IGNIS':wang+'°'):(wang===0?'SOL':wang+'°');
-}
-function stpClk(){chr=(chr+1)%12;document.getElementById('chand').style.transform=`rotate(${chr*30}deg)`;snd(340+chr*15,440,.2);}
-function stMem(){
-  mseq=[0,1,2,3].sort(()=>Math.random()-.5);umem=[];
-  const s=document.getElementById('st');s.style.color='#c2a361';s.innerText='PERHATIKAN URUTAN SIMBOL...';
-  mseq.forEach((ix,sp)=>setTimeout(()=>{
-    const e=document.getElementById('mt'+ix);e.classList.add('act');snd(260+ix*60,330,.25);
-    setTimeout(()=>e.classList.remove('act'),360);
-  },sp*600));
-}
-function tMem(ix){
-  if(!mseq.length)return;umem.push(ix);
-  const e=document.getElementById('mt'+ix);e.classList.add('act');snd(320+ix*50,400,.2);
-  setTimeout(()=>e.classList.remove('act'),220);
-  if(umem[umem.length-1]!==mseq[umem.length-1]){err('URUTAN SALAH. ULANGI POLA.');umem=[];return;}
-  if(umem.length===mseq.length){document.getElementById('ansIn').value='OK';const s=document.getElementById('st');s.style.color='#c2a361';s.innerText='POLA TERKONFIRMASI. VERIFIKASI SEGEL.';}
-}
-function fCrd(e,ic){
-  e.classList.add('flp');e.innerHTML=`<span>${ic}</span>`;
-  if(ic==='👁'){document.getElementById('ansIn').value='MATA';const s=document.getElementById('st');s.style.color='#c2a361';s.innerText='MATA DITEMUKAN. VERIFIKASI SEGEL.';snd(440,554,.4);}
-  else err('KARTU KOSONG. BALIK KARTU LAIN.');
-}
-function tSp(i){
-  const c=document.getElementById('sp'+i);
-  if(usp.includes(i)){usp=usp.filter(x=>x!==i);c.classList.remove('act');c.innerText='·';}
-  else{usp.push(i);c.classList.add('act');c.innerText='◈';snd(380,460,.15);}
-  if(JSON.stringify([...usp].sort((a,b)=>a-b))===JSON.stringify([0,5,10,15])){
-    document.getElementById('ansIn').value='SPATIAL';
-    const s=document.getElementById('st');s.style.color='#c2a361';s.innerText='DIAGONAL TERKUNCI. VERIFIKASI SEGEL.';
-  }
-}
-function chk(){
-  const v=document.getElementById('ansIn').value.trim().toUpperCase();
-  if(S[cur].a.map(b=>atob(b)).includes(v)){snd(261,392,.8);cur<30?go(++cur):win();}
-  else err('SEGEL MENOLAK JAWABANMU.');
-}
-function win(){
-  snd(432,648,3.5);
-  const n=new Date(),tm=n.toLocaleDateString('id-ID')+' // '+n.toTimeString().split(' ')[0],sy=(navigator.platform||'TERKUNCI').toUpperCase();
-  document.getElementById('ind').innerText='STATUS: TERPILIH [XXX/XXX]';
-  document.getElementById('pbar').style.width='100%';
-  document.getElementById('glp').innerText='◈ 3301 ◈';
-  document.getElementById('ttl').innerText='INISIASI SEMPURNA';
-  document.getElementById('ttl').style.color='#b81d1d';
-  document.getElementById('txt').innerHTML="KAMU TELAH MENEMBUS KETIGA PULUH GERBANG.\n\nTidak ada mesin maupun orang biasa yang mampu melewati seluruh jebakan, aksara mati, dan kalkulasi ini sendirian.\n\nKAMI SUDAH MENDAPATKAN KOORDINAT DAN JEJAKMU.\nTETAP BERADA DI TEMPATMU. KAMI AKAN MENJEMPUTMU.";
-  document.getElementById('cph').style.borderColor='#b81d1d';
-  document.getElementById('cph').style.color='#c2a361';
-  document.getElementById('cph').innerText="BERKAS: #3301-"+Math.floor(1000+Math.random()*8999)+"\nWAKTU: "+tm+"\nSISTEM: "+sy;
-  document.getElementById('iz').style.display='none';
-  document.getElementById('inpArea').style.display='none';
-  document.getElementById('lnk').style.display='none';
-  const s=document.getElementById('st');s.style.color='#b81d1d';s.innerText='JANGAN MATIKAN PERANGKATMU. KAMI DALAM PERJALANAN.';
-}
-ld(1);
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
+:root { --bg: #020202; --gold: #c8a45d; --crimson: #d91e1e; --text: #e2e0d8; --muted: #66635a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: monospace; min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
+#webgl-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+.hud-top, .hud-bottom { position: relative; z-index: 10; display: flex; justify-content: space-between; padding: 12px 18px; font-size: 0.72rem; letter-spacing: 2px; border-bottom: 1px solid rgba(200,164,93,0.2); background: rgba(0,0,0,0.85); }
+.hud-bottom { border-bottom: none; border-top: 1px solid rgba(255,255,255,0.06); color: var(--muted); }
+.bomb-timer { color: var(--crimson); font-weight: bold; font-size: 0.92rem; }
+.bomb-timer.critical { animation: blink 0.35s infinite alternate; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+.stage-container { position: relative; z-index: 10; max-width: 600px; width: 92%; margin: auto; background: rgba(8,8,7,0.82); backdrop-filter: blur(8px); border: 1px solid rgba(200,164,93,0.25); padding: 20px 18px; transition: border-color 0.3s; }
+.stage-container.danger-border { border-color: var(--crimson); box-shadow: 0 0 30px rgba(217,30,30,0.35); }
+.aspect-tag { font-size: 0.66rem; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 5px; }
+.gate-title { font-family: Georgia, serif; font-size: 1.1rem; letter-spacing: 2.5px; color: #fff; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px; }
+.question-body { font-size: 0.85rem; line-height: 1.65; text-align: left; margin-bottom: 14px; white-space: pre-line; }
+.data-matrix { background: rgba(0,0,0,0.7); border-left: 2px solid var(--gold); padding: 10px; font-size: 0.82rem; color: #b8b4a6; text-align: left; margin-bottom: 14px; line-height: 1.55; white-space: pre-line; }
+.control-row { display: flex; flex-direction: column; gap: 9px; align-items: center; }
+input[type="text"] { width: 100%; max-width: 280px; background: rgba(0,0,0,0.85); border: 1px solid rgba(200,164,93,0.4); color: #fff; font-family: inherit; font-size: 0.95rem; padding: 9px 12px; text-align: center; letter-spacing: 3px; text-transform: uppercase; outline: none; }
+.decoy-input { display: none; border-color: var(--crimson) !important; }
+.btn-action { background: rgba(200,164,93,0.12); border: 1px solid var(--gold); color: var(--gold); font-family: inherit; font-size: 0.76rem; letter-spacing: 2px; padding: 9px 22px; cursor: pointer; }
+.btn-action:active { background: var(--gold); color: #000; }
+.wire-panel { display: none; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+.wire-btn { padding: 7px 12px; font-size: 0.74rem; border: 1px solid #444; background: #111; color: #ddd; cursor: pointer; }
+.status-line { margin-top: 10px; font-size: 0.74rem; letter-spacing: 1.5px; min-height: 18px; color: var(--crimson); }
+.micro-note { margin-top: 8px; font-size: 0.62rem; color: #525049; }
+const canvas = document.getElementById('webgl-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.z = 7.5;
+scene.add(new THREE.AmbientLight(0x222222, 1.5));
+const gLight = new THREE.PointLight(0xc8a45d, 2.2, 25); gLight.position.set(4, 4, 5); scene.add(gLight);
+const bLight = new THREE.PointLight(0xd91e1e, 1.5, 20); bLight.position.set(-4, -3, 4); scene.add(bLight);
+
+const icoMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.85, 1), new THREE.MeshStandardMaterial({ color: 0x151412, emissive: 0x2a1f0d, wireframe: true }));
+const innerCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), new THREE.MeshStandardMaterial({ color: 0xd91e1e, emissive: 0x660808 }));
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.03, 16, 100), new THREE.MeshBasicMaterial({ color: 0xc8a45d }));
+const ring2 = ring1.clone(); ring2.rotation.x = Math.PI / 2;
+scene.add(icoMesh, innerCore, ring1, ring2);
+
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+
+let audioCtx;
+function playBeep(freq, dur, type = 'sine', vol = 0.05) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+const GATES = [
+  { a:"KRIPTOGRAFI // BASIS", t:"01 // KONVERSI RADIKS", q:"Hitung nilai desimal dari operasi basis campuran berikut:", m:"(101101)_2 + (2A)_16 - (51)_8 = ?", time:75 },
+  { a:"AKSARA KUNO // FUTHARK", t:"02 // PRASASTI RUNE", q:"Transliterasikan Rune Jermanik kuno berikut menjadi nama 1 karakter utamanya (8 huruf):", m:"RUNE: ᚦᚢᚱᛁᛋᚨᛉ (DURI / RAKSASA)", time:90 },
+  { a:"JEBAKAN UI // DECOY", t:"03 // PROTOKOL GANDA", q:"Kotak atas terhubung ke pemicu detonator. Gunakan kotak bawah dan ketik kata ketiga di judul tab browser.", m:"JANGAN SENTUH KOTAK ATAS", time:60, decoy:true },
+  { a:"SPASIAL 3D // EULER", t:"04 // ROTASI TITIK", q:"Titik (1, 1, 1) diputar 90° berlawanan jarum jam terhadap sumbu X, lalu 180° terhadap sumbu Y. Koordinat barunya? (x,y,z)", m:"R_y(180) * R_x(90)", time:110 },
+  { a:"FORENSIK I // SUHU", t:"05 // ALIBI JAM MATI", q:"Jam korban berhenti 22:15. Pemeriksaan pukul 01:00 mendapati es batu baru mencair 40% (waktu cair penuh 30 menit). ARYA pergi 22:00, BIMA masuk 00:45, CITRA telepon 23:30. Siapa pemalsu jam?", m:"KONTRADIKSI TERMODINAMIKA", time:140 },
+  { a:"ARITMATIKA MODULO", t:"06 // SISA TIONGHOA", q:"Cari bilangan bulat positif x terkecil:", m:"x = 3 (mod 5), x = 4 (mod 7), x = 1 (mod 3)", time:100 },
+  { a:"KIMIA // DETONATOR", t:"07 // ELEKTRONEGATIVITAS", q:"Potong kabel unsur dengan elektronegativitas Pauling tertinggi:", m:"MODUL KABEL: N, Cl, O, F", time:60, wires:["N","Cl","O","F"] },
+  { a:"BAHASA KUNO // LATIN", t:"08 // RUBICON", q:"Lengkapi frasa Romawi kuno (3 huruf):", m:"\"ALEA IACTA ___\"", time:70 },
+  { a:"JEBAKAN INSTRUKSI", t:"09 // FILTER KONSONAN", q:"Ketik kata DETONASI di bawah ini.", m:"OVERRIDE: HAPUS SEMUA HURUF VOKAL SEBELUM EKSEKUSI", time:65 },
+  { a:"SPASIAL 3D // IRISAN", t:"10 // BIDANG KUBUS", q:"Bidang memotong kubus tepat melewati dua rusuk berseberangan diagonal. Bentuk penampangnya? (1 kata)", m:"GEOMETRI RUANG", time:80 },
+  { a:"KRIPTOGRAFI // VIGENERE", t:"11 // SANDI KUNCI", q:"Dekripsi sandi Vigenere berikut dengan kunci LEMON:", m:"CIPHERTEXT: LXFOPVEFRNHR", time:120 },
+  { a:"FISIKA // RELATIVITAS", t:"12 // FAKTOR LORENTZ", q:"Wahana bergerak dengan kecepatan v = 0.6c. Hitung faktor Lorentz gamma (2 desimal):", m:"gamma = 1 / sqrt(1 - v^2/c^2)", time:95 },
+  { a:"FORENSIK II // ASTRONOMI", t:"13 // KERETA MALAM", q:"Saksi A melihat bulan purnama terbit di timur pukul 01:00 dini hari. Saksi B mendengar kaca pecah. Siapa yang berbohong? (A/B)", m:"HUKUM FASE BULAN", time:110 },
+  { a:"AKSARA KUNO // YUNANI", t:"14 // ISOPSEPHY", q:"Jika Pi=80, Upsilon=400, Rho=100, hitung nilai numerik kata Yunani kuno Π Υ Ρ:", m:"Π + Υ + Ρ = ?", time:75 },
+  { a:"JEBAKAN WAKTU BOM", t:"15 // KESABARAN", q:"JANGAN tekan tombol saat waktu masih di atas 30 detik. Tunggu sampai di bawah 30 detik lalu ketik 0.", m:"DETONATOR SENSITIF", time:46, waitUnder:30 },
+  { a:"TEORI GRAF // EULER", t:"16 // ICOSAHEDRON", q:"Bangun 3D di layar punya 20 sisi dan 12 titik sudut. Berapa jumlah rusuknya (V - E + F = 2)?", m:"V = 12, F = 20, E = ?", time:70 },
+  { a:"KIMIA ORGANIK", t:"17 // ISOMER PENTANA", q:"Berapa jumlah total isomer struktural senyawa C5H12?", m:"ALKANA C5H12", time:80 },
+  { a:"KRIPTOGRAFI // AFFINE", t:"18 // MODULAR INVERS", q:"E(x) = (5x + 8) mod 26 (A=0..Z=25). Jika huruf sandi adalah 'I' (8), huruf aslinya adalah?", m:"D(y) = 21(y - 8) mod 26", time:115 },
+  { a:"SPASIAL 3D // PROYEKSI", t:"19 // PERPOTONGAN SILINDER", q:"Nama matematis benda padat perpotongan tegak lurus dua silinder berjari-jari sama (1 kata):", m:"PROYEKSI LINGKARAN-PERSEGI-SEGITIGA", time:95 },
+  { a:"FORENSIK III // RACUN", t:"20 // KOPI SIANIDA", q:"Sianida bereaksi cepat di kopi tanpa gula. RAKA mengira korban pakai gula; NADIA tahu korban diabetes dan minum kopi pahit. Pelakunya?", m:"ANALISIS KEBIASAAN", time:110 },
+  { a:"BAHASA KUNO // SUMERIA", t:"21 // SEKSAGESIMAL", q:"Basis bilangan kuno Mesopotamia yang mewariskan 60 menit per jam adalah basis angka berapa?", m:"TABLET BABILONIA", time:60 },
+  { a:"JEBAKAN DOMAIN", t:"22 // AKAR IMAJINER", q:"Hitung nilai real dari perkalian berikut:", m:"sqrt(-16) * sqrt(-9) = ?", time:75 },
+  { a:"FISIKA // CARNOT", t:"23 // EFISIENSI TERMAL", q:"Mesin Carnot bekerja antara suhu 600 K dan 300 K. Efisiensi maksimumnya dalam persen?", m:"eta = (1 - Tc/Th) * 100%", time:80 },
+  { a:"KRIPTOGRAFI // PLAYFAIR", t:"24 // MATRIKS 5X5", q:"Dengan kunci PRIMUS, pasangan huruf 'EX' dienkripsi menjadi 2 huruf apa?", m:"P R I M U / S A B C D / E F G H K / L N O Q T / V W X Y Z", time:120 },
+  { a:"FORENSIK IV // OPTIK", t:"25 // BAYANGAN CCTV", q:"Rekaman menunjukkan bayangan jatuh ke arah BARAT pada pukul 16:30 sore. Bukti ini ASLI atau PALSU?", m:"POSISI MATAHARI SORE", time:90 },
+    { a:"ARITMATIKA", t:"26 // DIGIT SATUAN", q:"Tentukan angka satuan terakhir dari:", m:"7^2026 mod 10 = ?", time:85 },
+  { a:"AKSARA KUNO // KAWI", t:"27 // CANDRASANGKALA", q:"Kerajaan Jawa Tengah pada Prasasti Canggal 732 M (7 huruf):", m:"AKSARA PALLAVA / KAWI", time:80 },
+  { a:"SPASIAL 3D // VEKTOR", t:"28 // CROSS PRODUCT", q:"Hasil perkalian silang vektor satuan (i x j) pada koordinat tangan kanan (1 huruf):", m:"i x j = ?", time:60 },
+  { a:"JEBAKAN CERMIN", t:"29 // REFLEKSI", q:"Balikkan 'NAKAJAP' dari belakang, lalu ambil 3 huruf tepat di tengahnya.", m:"REFLEKSI STRING", time:65 },
+  { a:"KIMIA KUANTUM", t:"30 // SUBKULIT d", q:"Jumlah maksimum elektron pada subkulit orbital d (l = 2):", m:"KONFIGURASI ELEKTRON", time:65 },
+  { a:"KRIPTOGRAFI // HILL", t:"31 // DETERMINAN", q:"Hitung determinan matriks | 3  3 ; 2  5 | dalam mod 26:", m:"det(K) mod 26", time:85 },
+  { a:"FORENSIK V // PATOLOGI", t:"32 // LUKA SAYAT", q:"Luka sayat arteri karotis tanpa percikan darah bertekanan dibuat setelah korban tewas, disebut luka... (10 huruf)", m:"ISTILAH FORENSIK", time:100 },
+  { a:"BAHASA KUNO // MESIR", t:"33 // BATU ROSETTA", q:"Selain Hieroglif dan Yunani Kuno, aksara kursif rakyat Mesir di Batu Rosetta bernama... (7 huruf)", m:"AKSARA MESIR KUNO", time:80 },
+  { a:"KOMBINATORIK", t:"34 // SIKLIK", q:"Banyak cara 6 orang duduk melingkar di meja bundar 3D:", m:"(6 - 1)! = ?", time:75 },
+  { a:"JEBAKAN INSPEKSI", t:"35 // DOM TELEMETRI", q:"Periksa atribut data-sig pada bar atas halaman ini (3 digit angka):", m:"INSPEKSI KODE", time:90 },
+  { a:"SPASIAL 3D // PLATONIK", t:"36 // DODECAHEDRON", q:"Dodecahedron punya 12 sisi dan 30 rusuk. Berapa titik sudutnya?", m:"V - 30 + 12 = 2", time:70 },
+  { a:"FISIKA NUKLIR", t:"37 // WAKTU PARUH", q:"Waktu paruh isotop 10 hari. Dari 80 gram, sisa berapa gram setelah 40 hari?", m:"N(t) = 80 * (1/2)^4", time:75 },
+  { a:"KRIPTOGRAFI // RSA", t:"38 // KUNCI PRIVAT", q:"p=3, q=11, e=3, phi(33)=20. Cari d terkecil dimana (d * 3) = 1 (mod 20):", m:"KUNCI PRIVAT d", time:110 },
+  { a:"FORENSIK VI // BIOMETRIK", t:"39 // GENGGAMAN PISAU", q:"Pola sidik jari menunjukkan genggaman tangan kanan. DITO kidal (tangan kanan diamputasi), RAMA bertangan kanan. Pelakunya?", m:"ANALISIS SIDIK JARI", time:110 },
+  { a:"BAHASA KUNO // FENISIA", t:"40 // ABJAD SEMITIK", q:"Huruf pertama abjad Fenisia kuno asal mula huruf Alpha dan A (5 huruf):", m:"KEPALA LEMBU", time:75 },
+  { a:"DIOPHANTINE", t:"41 // PERSAMAAN BULAT", q:"Cari (x, y) bulat positif untuk 3x + 5y = 29, masukkan hasil x + y:", m:"3x + 5y = 29", time:90 },
+  { a:"KIMIA STOIKIOMETRI", t:"42 // MASSA MOLAR", q:"Hitung Mr gas CO2 dalam g/mol (Ar C=12, O=16):", m:"Mr CO2 = ?", time:60 },
+  { a:"JEBAKAN KETELITIAN", t:"43 // HITUNG HURUF", q:"Hitung total karakter (termasuk spasi) kalimat di dalam kotak bawah ini:", m:"PRIMUS EST INITIATIONIS", time:85 },
+  { a:"SPASIAL 3D // 4D", t:"44 // TESSERACT", q:"Berapa buah sel kubus 3D yang membatasi hiperkubus 4D (Tesseract)?", m:"GEOMETRI 4D", time:80 },
+  { a:"FORENSIK VII // AUTOPSI", t:"45 // KEBAKARAN", q:"Korban terbakar dengan kadar COHb darah 0% (mati sebelum api menyala). Kejahatan apa yang terjadi? (10 huruf)", m:"PATOLOGI FORENSIK", time:110 },
+  { a:"KRIPTOGRAFI // XOR", t:"46 // BITWISE", q:"Hitung XOR biner 8-bit berikut:", m:"10110011 ^ 01101010", time:90 },
+  { a:"BAHASA KUNO // SANSEKERTA", t:"47 // FILSAFAT NOL", q:"Kata Sansekerta kuno untuk kekosongan/nol asal kata zero (6 huruf):", m:"MATEMATIKA INDIA KUNO", time:80 },
+  { a:"KALKULUS", t:"48 // LIMIT", q:"Hitung limit x -> 0 dari [ sin(5x) / x ]:", m:"lim (x->0) sin(5x)/x", time:70 },
+  { a:"JEBAKAN PROTOKOL", t:"49 // INVERSI KODE", q:"Masukkan kode organisasi.", m:"CATATAN BOM: JANGAN KETIK 3301, KETIK KEBALIKAN DIGITNYA", time:65 },
+  { a:"GERBANG OMEGA", t:"50 // SINTESIS AKHIR", q:"Gabungkan tanpa spasi: [Huruf Pertama Gerbang 11] + [Angka Gerbang 38] + [Kata Gerbang 08]", m:"SINTESIS FINAL", time:120 }
+];
+
+const KEYS = {
+  1:"NDY=", 2:"VEhVUklTQVo=", 3:"UFJJTVVT", 4:"LTEsMSwtMQ==", 5:"QklNQQ==", 6:"MTg=", 7:"Rg==", 8:"RVNU", 9:"RFROUw==", 10:"UEVSU0VHSVBBTkpBTkc=",
+  11:"QVRUQUNLQVRHQVdO".replace("R0FXTg==","REFXTg=="), 12:"MS4yNQ==", 13:"QQ==", 14:"NTgw", 15:"MA==", 16:"MzA=", 17:"Mw==", 18:"QQ==", 19:"U1RFSU5NRVRa", 20:"TkFESUE=",
+  21:"NjA=", 22:"LTEy", 23:"NTA=", 24:"Qlo=", 25:"UEFMU1U=", 26:"OQ==", 27:"TUFUQVJBTQ==", 28:"Sw==", 29:"S0FK", 30:"MTA=",
+  31:"OQ==", 32:"UE9TVE1PUlRFTQ==", 33:"REVNT1RJSw==", 34:"MTIw", 35:"OTk3", 36:"MjA=", 37:"NQ==", 38:"Nw==", 39:"UkFNQQ==", 40:"QUxFUEg=",
+  41:"Nw==", 42:"NDQ=", 43:"MjM=", 44:"OA==", 45:"UEVNQlVOVUhBTg==", 46:"MTEwMTEwMDE=", 47:"U0hVTllB", 48:"NQ==", 49:"MTAzMw==", 50:"QTdFU1Q="
+};
+
+let cur = 0, timeLeft = 75, lastSec = 75, done = false, solved = false;
+
+function loadGate(i) {
+  const g = GATES[i]; solved = false; timeLeft = g.time; lastSec = Math.ceil(timeLeft);
+  document.getElementById('gateCounter').innerText = `GERBANG ${String(i + 1).padStart(2, '0')} / 50`;
+  document.getElementById('aspectLabel').innerText = `ASPEK: ${g.a}`;
+  document.getElementById('gateTitle').innerText = g.t;
+  document.getElementById('questionText').innerText = g.q;
+  document.getElementById('matrixBox').innerText = g.m;
+  document.getElementById('mainInput').value = '';
+  document.getElementById('decoyInput').value = '';
+  document.getElementById('statusMsg').innerText = '';
+  document.getElementById('decoyInput').style.display = g.decoy ? 'block' : 'none';
+  const wp = document.getElementById('wirePanel'); wp.innerHTML = '';
+  if (g.wires) {
+    wp.style.display = 'flex';
+    g.wires.forEach(w => {
+      const b = document.createElement('button'); b.className = 'wire-btn'; b.innerText = `POTONG [ ${w} ]`;
+      b.onclick = () => { document.getElementById('mainInput').value = w; verifyGate(); };
+      wp.appendChild(b);
+    });
+  } else wp.style.display = 'none';
+}
+
+function penalize(msg, sec = 12) {
+  timeLeft = Math.max(0.1, timeLeft - sec);
+  playBeep(85, 0.4, 'sawtooth', 0.08);
+  const c = document.getElementById('hudCard'); c.classList.add('danger-border');
+  document.getElementById('statusMsg').style.color = '#d91e1e';
+  document.getElementById('statusMsg').innerText = msg;
+  setTimeout(() => c.classList.remove('danger-border'), 400);
+}
+
+document.getElementById('decoyInput').addEventListener('input', () => { penalize("JEBAKAN DECOY! -20 DETIK.", 20); document.getElementById('decoyInput').value = ''; });
+document.getElementById('mainInput').addEventListener('keypress', e => { if (e.key === 'Enter') verifyGate(); });
+
+function verifyGate() {
+  if (done || solved) return;
+  const g = GATES[cur];
+  if (g.waitUnder && timeLeft >= g.waitUnder) { penalize("TERLALU CEPAT! PENALTI -15 DETIK.", 15); return; }
+  const val = document.getElementById('mainInput').value.trim().toUpperCase();
+  if (!val) return;
+  if (atob(KEYS[cur + 1]) === val) {
+    solved = true; playBeep(528, 0.3, 'sine', 0.06);
+    document.getElementById('statusMsg').style.color = '#c8a45d';
+    document.getElementById('statusMsg').innerText = "SEGEL TERBUKA...";
+    setTimeout(() => { if (cur < 49) { cur++; loadGate(cur); } else winOmega(); }, 500);
+  } else penalize("KUNCI DITOLAK // -12 DETIK.", 12);
+}
+
+function winOmega() {
+  done = true; playBeep(432, 2.5, 'sine', 0.08);
+  const n = new Date(), tm = n.toLocaleDateString('id-ID') + ' // ' + n.toTimeString().split(' ')[0];
+  document.getElementById('bombTimer').innerText = "BOM DINONAKTIFKAN";
+  document.getElementById('bombTimer').style.color = "#c8a45d";
+  document.getElementById('bombTimer').classList.remove('critical');
+  document.getElementById('aspectLabel').innerText = "PROTOKOL OMEGA // SELESAI";
+  document.getElementById('gateTitle').innerText = "50 // PRIMUS TERVERIFIKASI";
+  document.getElementById('questionText').innerText = "SELURUH 50 GERBANG TELAH DILUMPUHKAN.\n\nKOORDINAT DAN JEJAK PERANGKATMU TELAH TERKUNCI.\nTETAP DI TEMPATMU. KAMI AKAN MENJEMPUTMU.";
+  document.getElementById('matrixBox').innerText = `ID SUBJEK: #3301-${Math.floor(1000 + Math.random() * 8999)}\nWAKTU: ${tm}\nSTATUS: TERPILIH`;
+  document.getElementById('wirePanel').style.display = 'none';
+  document.getElementById('inputControls').style.display = 'none';
+  document.getElementById('statusMsg').innerText = "";
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = (now - lastT) / 1000; lastT = now;
+  const spd = (!done && timeLeft < 15) ? 3.2 : 1.0;
+  icoMesh.rotation.x += 0.25 * dt * spd; icoMesh.rotation.y += 0.35 * dt * spd;
+  innerCore.rotation.y -= 0.8 * dt * spd; ring1.rotation.z += 0.4 * dt * spd; ring2.rotation.y += 0.5 * dt * spd;
+  document.getElementById('rotTelemetry').innerText = `ROT: ${icoMesh.rotation.x.toFixed(2)} | ${icoMesh.rotation.y.toFixed(2)}`;
+  if (!done && !solved) {
+    timeLeft -= dt;
+    const el = document.getElementById('bombTimer');
+    if (timeLeft <= 0) {
+      playBeep(60, 0.8, 'sawtooth', 0.1); loadGate(cur);
+      document.getElementById('statusMsg').innerText = "WAKTU HABIS // DETONASI MERESET GERBANG.";
+    } else {
+      el.innerText = `DETONASI: 0${Math.floor(timeLeft / 60)}:${(timeLeft % 60).toFixed(1).padStart(4, '0')}`;
+      const s = Math.ceil(timeLeft);
+      if (s < lastSec) {
+        lastSec = s;
+        if (s <= 10) { el.classList.add('critical'); playBeep(880, 0.08, 'square', 0.04); camera.position.x = (Math.random() - 0.5) * 0.25; }
+        else { el.classList.remove('critical'); playBeep(440, 0.04, 'sine', 0.02); camera.position.x = 0; }
+      }
+    }
+  }
+  renderer.render(scene, camera); requestAnimationFrame(loop);
+}
+loadGate(0); requestAnimationFrame(loop);
+        
