@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3301 // PRIMUS</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
     {
       "imports": {
@@ -14,32 +14,32 @@
   </script>
 </head>
 <body>
-  <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
   <div class="hud-shell" id="hudShell">
     <header class="hud-top">
       <div class="brand">3301 // PRIMUS</div>
       <div class="gate-meta" id="gateMeta">GERBANG 01 / 50</div>
-      <div class="bomb-readout" id="bombReadout">01:30.0</div>
+      <div class="bomb-timer" id="bombTimer">01:30.0</div>
     </header>
 
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <main class="terminal-panel" id="terminalPanel">
-      <div class="phase-tag" id="phaseTag">SEKTOR KRIPTOGRAFI</div>
+    <main class="stage-container" id="stageContainer">
+      <div class="aspect-tag" id="aspectTag">ASPEK: KRIPTOGRAFI</div>
       <h1 class="gate-title" id="gateTitle">01. SUBSTRAT BINER</h1>
       <p class="gate-brief" id="gateBrief"></p>
       <pre class="cipher-plate" id="cipherPlate"></pre>
 
-      <div class="decoy-layer" aria-hidden="false">
-        <label for="decoyInput" class="decoy-label">OVERRIDES / BYPASS (JANGAN DIISI)</label>
+      <div class="decoy-layer">
+        <label for="decoyInput" class="decoy-label">BYPASS DARURAT (JANGAN DIISI)</label>
         <input
           id="decoyInput"
           type="text"
           autocomplete="off"
-          placeholder="KODE DARURAT (DECOY)"
+          placeholder="KODE DECOY"
         />
       </div>
 
@@ -63,24 +63,22 @@
       <section class="dossier-box" id="dossierBox" hidden></section>
     </main>
 
-    <footer class="hud-foot">
-      <span>REPO: 3301-PRIMUS</span>
+    <footer class="hud-bottom">
+      <span>PENGAWASAN AKTIF | KESALAHAN MEMOTONG 12 DETIK</span>
       <span id="clockReadout">00:00:00</span>
       <span id="penaltyReadout">PENALTI: 0s</span>
     </footer>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
   </html>
-  :root {
-  --bg: #050507;
-  --panel: rgba(10, 10, 14, 0.72);
-  --border: rgba(196, 155, 76, 0.34);
-  --gold: #d4ab5a;
-  --crimson: #c8232c;
-  --text: #e2dfd7;
-  --muted: #8a867c;
+ :root {
+  --bg: #020202;
+  --gold: #c8a45d;
+  --crimson: #d91e1e;
+  --text: #e2e0d8;
+  --muted: #66635a;
   --ok: #5ab382;
 }
 
@@ -96,34 +94,35 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: "Courier New", Courier, monospace;
+  font-family: monospace;
   overflow-x: hidden;
+  user-select: none;
 }
 
-#sceneCanvas {
+#webgl-canvas {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hud-shell {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   min-height: 100vh;
   max-width: 820px;
   margin: 0 auto;
-  padding: 20px 18px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .hud-shell.shake {
-  animation: bombShake 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: bombShake 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes bombShake {
@@ -135,19 +134,27 @@ body {
 }
 
 .hud-top,
-.hud-foot {
+.hud-bottom {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.78rem;
+  padding: 12px 18px;
+  font-size: 0.72rem;
   letter-spacing: 2px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.hud-top {
+  border-bottom: 1px solid rgba(200, 164, 93, 0.2);
+}
+
+.hud-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--muted);
-  background: rgba(6, 6, 9, 0.78);
-  border: 1px solid rgba(212, 171, 90, 0.2);
-  padding: 10px 14px;
-  backdrop-filter: blur(8px);
 }
 
 .brand {
@@ -155,68 +162,87 @@ body {
   font-weight: 700;
 }
 
-.bomb-readout {
+.bomb-timer {
   color: var(--crimson);
   font-weight: 700;
+  font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
 }
 
-.bomb-readout.critical {
-  text-shadow: 0 0 14px rgba(200, 35, 44, 0.9);
+.bomb-timer.critical {
+  animation: blink 0.35s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
 }
 
 .progress-track {
   width: 100%;
-  height: 4px;
+  height: 3px;
   background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+  z-index: 10;
 }
 
 .progress-fill {
   height: 100%;
   width: 2%;
   background: linear-gradient(90deg, var(--crimson), var(--gold));
-  transition: width 0.45s ease;
+  transition: width 0.4s ease;
 }
 
-.terminal-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(200, 35, 44, 0.08);
-  backdrop-filter: blur(10px);
-  padding: 24px 20px;
+.stage-container {
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+  width: 92%;
+  margin: auto;
+  background: rgba(8, 8, 7, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 164, 93, 0.25);
+  padding: 20px 18px;
+  transition: border-color 0.3s;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-.phase-tag {
-  font-size: 0.72rem;
-  letter-spacing: 3px;
+.stage-container.danger-border {
+  border-color: var(--crimson);
+  box-shadow: 0 0 30px rgba(217, 30, 30, 0.35);
+}
+
+.aspect-tag {
+  font-size: 0.66rem;
+  letter-spacing: 2.5px;
   color: var(--gold);
-  text-transform: uppercase;
+  margin-bottom: 5px;
 }
 
 .gate-title {
-  font-size: 1.35rem;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
   letter-spacing: 2.5px;
-  color: #f3efe6;
+  color: #fff;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 164, 93, 0.16);
+  padding-bottom: 8px;
 }
 
 .gate-brief {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.65;
-  color: var(--text);
   white-space: pre-line;
 }
 
 .cipher-plate {
-  background: rgba(3, 3, 5, 0.88);
-  border: 1px solid rgba(212, 171, 90, 0.25);
-  padding: 14px;
-  font-size: 0.84rem;
-  line-height: 1.55;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(200, 164, 93, 0.22);
+  padding: 12px;
   color: var(--gold);
+  font-size: 0.82rem;
+  line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -224,92 +250,82 @@ body {
 .decoy-layer {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  padding: 10px 12px;
-  border: 1px dashed rgba(200, 35, 44, 0.45);
-  background: rgba(200, 35, 44, 0.06);
+  padding: 9px 12px;
+  border: 1px dashed rgba(217, 30, 30, 0.45);
+  background: rgba(217, 30, 30, 0.06);
 }
 
 .decoy-label {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 1.5px;
-  color: #e07a80;
+  color: #e27f85;
 }
 
 #decoyInput {
-  width: 210px;
-  padding: 7px 10px;
-  font-size: 0.78rem;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(200, 35, 44, 0.5);
-  color: #f2b8bc;
+  width: 190px;
+  padding: 6px 9px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(217, 30, 30, 0.5);
+  color: #f4b6ba;
+  font-family: monospace;
   outline: none;
 }
 
 .answer-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 #answerInput {
   width: 100%;
-  padding: 13px 14px;
-  font-size: 1rem;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(200, 164, 93, 0.45);
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.98rem;
   letter-spacing: 3px;
   text-transform: uppercase;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(212, 171, 90, 0.45);
-  color: #fff;
   outline: none;
 }
 
 #answerInput:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 14px rgba(212, 171, 90, 0.25);
 }
 
 .action-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 button {
-  flex: 1 1 150px;
-  padding: 11px 14px;
-  font-family: inherit;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
+  flex: 1 1 130px;
+  padding: 10px 12px;
+  background: rgba(200, 164, 93, 0.08);
+  border: 1px solid rgba(200, 164, 93, 0.5);
   color: var(--gold);
-  background: rgba(212, 171, 90, 0.08);
-  border: 1px solid rgba(212, 171, 90, 0.5);
-  transition: transform 0.15s ease, background 0.2s ease;
-}
-
-button:hover {
-  background: rgba(212, 171, 90, 0.2);
-}
-
-button:active {
-  transform: scale(0.98);
+  font-family: monospace;
+  font-size: 0.76rem;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
 #verifyBtn {
   border-color: var(--crimson);
   color: #ffd5d8;
-  background: rgba(200, 35, 44, 0.22);
+  background: rgba(217, 30, 30, 0.22);
 }
 
 .status-line {
-  min-height: 22px;
-  font-size: 0.84rem;
+  min-height: 20px;
+  font-size: 0.8rem;
   letter-spacing: 1.5px;
-  color: #ff7a82;
+  color: #ff7c84;
 }
 
 .status-line.ok {
@@ -318,11 +334,11 @@ button:active {
 
 .dossier-box {
   border: 1px solid var(--crimson);
-  background: rgba(24, 5, 8, 0.86);
-  padding: 16px;
-  line-height: 1.7;
-  font-size: 0.88rem;
-  color: #f6e7c6;
+  background: rgba(25, 4, 7, 0.88);
+  padding: 14px;
+  line-height: 1.65;
+  font-size: 0.85rem;
+  color: #f4e2b8;
   white-space: pre-line;
 }
 
@@ -352,77 +368,79 @@ const fnvHash = (str) => {
   return (h >>> 0).toString(16).padStart(8, "0");
 };
 
-const GATES_PART_1 = [
-  { id: 1, sector: "KRIPTOGRAFI", title: "01. SUBSTRAT BINER", brief: "Konversi blok biner ASCII ke kata Latin (3 huruf).", cipher: "01001100 01010101 01011000", h: fnvHash("LUX"), e: b64("LUX"), bomb: 90 },
-  { id: 2, sector: "KRIPTOGRAFI", title: "02. VIGENERE KUNCI PRIMA", brief: "Dekripsi ciphertext Vigenere dengan kunci PRIMA.", cipher: "CT: GXDPZ | KEY: PRIMA", h: fnvHash("SIGIL"), e: b64("SIGIL"), bomb: 90 },
-  { id: 3, sector: "KRIPTOGRAFI", title: "03. AFFINE (5x + 8 mod 26)", brief: "Dekripsi C = 'RCLLA' menjadi kata 5 huruf.", cipher: "a=5, b=8 -> RCLLA", h: fnvHash("NEXUS"), e: b64("NEXUS"), bomb: 95 },
-  { id: 4, sector: "KRIPTOGRAFI", title: "04. XOR HEKSADESIMAL", brief: "XOR tiap byte heksa dengan 0x1F lalu baca ASCII.", cipher: "53 5A 4E 4A 4C", h: fnvHash("LUMEN"), e: b64("LUMEN"), bomb: 95 },
-  { id: 5, sector: "KRIPTOGRAFI", title: "05. RSA MINI", brief: "p=5, q=11, e=3, c=27. Hitung pesan m.", cipher: "n=55, phi=40, d=27, c=27", h: fnvHash("7"), e: b64("7"), bomb: 95 },
-  { id: 6, sector: "MATEMATIKA", title: "06. MODULO BERLapis", brief: "Selesaikan (17^3 mod 19) + (11 * 7 mod 13).", cipher: "17^3 mod 19 = 16 ; 77 mod 13 = 12", h: fnvHash("28"), e: b64("28"), bomb: 90 },
-  { id: 7, sector: "MATEMATIKA", title: "07. LIMIT TAK HINGGA", brief: "lim(x->inf) (6x^2 + 5x) / (2x^2 - 1).", cipher: "KOEFISIEN DOMINAN", h: fnvHash("3"), e: b64("3"), bomb: 85 },
-  { id: 8, sector: "MATEMATIKA", title: "08. REKURENSI PRIMA", brief: "a_n = 2*a_(n-1) + p_n; a_1=3, p_1=2, p_2=3, p_3=5.", cipher: "Hitung a_3", h: fnvHash("24"), e: b64("24"), bomb: 90 },
-  { id: 9, sector: "MATEMATIKA", title: "09. KONGRUENSI TIONGHOA", brief: "x = 2 (mod 3), x = 3 (mod 5). Bilangan positif terkecil?", cipher: "CRT(2/3, 3/5)", h: fnvHash("8"), e: b64("8"), bomb: 90 },
-  { id: 10, sector: "MATEMATIKA", title: "10. DETERMinan 3x3", brief: "Det [[2,1,0],[0,3,1],[1,0,2]].", cipher: "EXPANSI BARIS 1", h: fnvHash("11"), e: b64("11"), bomb: 90 },
-  { id: 11, sector: "SPASIAL 3D", title: "11. ROTASI EULER ZXZ", brief: "Vektor (1,0,0) dirotasi 90 deg pada sumbu Z. Koordinat baru (x,y,z)?", cipher: "R_z(90) * [1,0,0]^T", h: fnvHash("0,1,0"), e: b64("0,1,0"), bomb: 90 },
-  { id: 12, sector: "SPASIAL 3D", title: "12. TESSERACT VERTEX", brief: "Jumlah sudut (vertices) hypercube 4D.", cipher: "2^4", h: fnvHash("16"), e: b64("16"), bomb: 85 },
-  { id: 13, sector: "SPASIAL 3D", title: "13. PROYEKSI ORTOGONAL", brief: "Proyeksi titik (7,-4,9) ke bidang XY.", cipher: "z -> 0", h: fnvHash("7,-4,0"), e: b64("7,-4,0"), bomb: 85 },
-  { id: 14, sector: "SPASIAL 3D", title: "14. JARAK EUCLIDEAN", brief: "Jarak antara (0,0,0) dan (3,4,12).", cipher: "sqrt(9 + 16 + 144)", h: fnvHash("13"), e: b64("13"), bomb: 85 },
-  { id: 15, sector: "SPASIAL 3D", title: "15. IRISAN OKTAHEDRON", brief: "Jumlah sisi (faces) polihedron reguler dual kubus.", cipher: "OCTAHEDRON", h: fnvHash("8"), e: b64("8"), bomb: 85 },
-  { id: 16, sector: "AKSARA KUNO", title: "16. ELDER FUTHARK", brief: "Rune ke-3 (Thurisaz) dalam transliterasi Latin.", cipher: "ᚠ ᚢ [?] ᚨ", h: fnvHash("TH"), e: b64("TH"), bomb: 90 },
-  { id: 17, sector: "AKSARA KUNO", title: "17. YUNANI KLASIK", brief: "Huruf ke-21 alfabet Yunani (simbol PHI).", cipher: "Φ / φ", h: fnvHash("PHI"), e: b64("PHI"), bomb: 85 },
-  { id: 18, sector: "AKSARA KUNO", title: "18. KAWI / NUSANTARA", brief: "Istilah prasasti kuno 'saka' merujuk pada sistem apa?", cipher: "TAHUN [?]", h: fnvHash("SAKA"), e: b64("SAKA"), bomb: 90 },
-  { id: 19, sector: "AKSARA KUNO", title: "19. SUMERIA / PAKU", brief: "Kota negara Sumeria kuno dengan ziggurat terkenal.", cipher: "U - R - U - K", h: fnvHash("URUK"), e: b64("URUK"), bomb: 85 },
-  { id: 20, sector: "AKSARA KUNO", title: "20. MESIR KUNO", brief: "Simbol mata perlindungan Wedjat merujuk pada dewa mana?", cipher: "EYE OF [?]", h: fnvHash("HORUS"), e: b64("HORUS"), bomb: 85 },
-  { id: 21, sector: "KIMIA & FISIKA", title: "21. PELURUHAN ALPHA", brief: "U-238 meluruh alpha menjadi unsur apa?", cipher: "238U -> 4He + ?", h: fnvHash("TH234"), e: b64("TH234"), bomb: 95 },
-  { id: 22, sector: "KIMIA & FISIKA", title: "22. KONSTANTA PLANCK", brief: "Eksponen pangkat 10 (SI) konstanta Planck h (J.s).", cipher: "6.626 x 10^[?]", h: fnvHash("-34"), e: b64("-34"), bomb: 85 },
-  { id: 23, sector: "KIMIA & FISIKA", title: "23. ENTALPI NETRALISASI", brief: "Simbol kimia asam klorida kuat.", cipher: "H + Cl", h: fnvHash("HCL"), e: b64("HCL"), bomb: 80 },
-  { id: 24, sector: "KIMIA & FISIKA", title: "24. EFEK DOPPLER", brief: "Sumber mendekat membuat frekuensi teramati menjadi?", cipher: "LEBIH [?]", h: fnvHash("TINGGI"), e: b64("TINGGI"), bomb: 80 },
-  { id: 25, sector: "FORENSIK", title: "25. ALIBI KAMERA", brief: "Korban tewas 02:15. Saksi A klaim di lobi 02:10-02:30 (log lift 02:14). Siapa kontradiktif?", cipher: "SAKSI A / B / C", h: fnvHash("A"), e: b64("A"), bomb: 105 }
+const RAW_GATES = [
+  ["KRIPTOGRAFI", "01. SUBSTRAT BINER", "Konversi blok biner ASCII ke kata Latin (3 huruf).", "01001100 01010101 01011000", "LUX", 90, false],
+  ["KRIPTOGRAFI", "02. VIGENERE PRIMA", "Dekripsi ciphertext Vigenere dengan kunci PRIMA.", "CT: GXDPZ | KEY: PRIMA", "SIGIL", 90, false],
+  ["KRIPTOGRAFI", "03. AFFINE CIPHER", "Dekripsi Affine (5x + 8 mod 26) dari RCLLA.", "a=5, b=8 -> RCLLA", "NEXUS", 95, false],
+  ["KRIPTOGRAFI", "04. XOR HEKSADESIMAL", "XOR tiap byte heksa dengan 0x1F lalu baca ASCII.", "53 5A 4E 4A 4C", "LUMEN", 95, false],
+  ["KRIPTOGRAFI", "05. RSA MINI", "p=5, q=11, e=3, c=27. Hitung pesan m.", "n=55, phi=40, d=27", "7", 95, false],
+  ["MATEMATIKA", "06. MODULO BERLAPIS", "Selesaikan (17^3 mod 19) + (11 * 7 mod 13).", "16 + 12", "28", 90, false],
+  ["MATEMATIKA", "07. LIMIT TAK HINGGA", "lim(x->inf) (6x^2 + 5x) / (2x^2 - 1).", "KOEFISIEN DOMINAN", "3", 85, false],
+  ["MATEMATIKA", "08. REKURENSI PRIMA", "a_n = 2*a_(n-1) + p_n; a_1=3, p_2=3, p_3=5.", "Hitung a_3", "24", 90, false],
+  ["MATEMATIKA", "09. KONGRUENSI", "x = 2 (mod 3), x = 3 (mod 5). Nilai positif terkecil?", "CRT(2/3, 3/5)", "8", 90, false],
+  ["MATEMATIKA", "10. DETERMINAN 3x3", "Det [[2,1,0],[0,3,1],[1,0,2]].", "EXPANSI BARIS 1", "11", 90, false],
+  ["SPASIAL 3D", "11. ROTASI Z 90°", "Vektor (1,0,0) dirotasi 90° pada sumbu Z.", "R_z(90) * [1,0,0]^T", "0,1,0", 90, false],
+  ["SPASIAL 3D", "12. TESSERACT VERTEX", "Jumlah sudut (vertices) hypercube 4D.", "2^4", "16", 85, false],
+  ["SPASIAL 3D", "13. PROYEKSI XY", "Proyeksi titik (7,-4,9) ke bidang XY.", "z -> 0", "7,-4,0", 85, false],
+  ["SPASIAL 3D", "14. JARAK EUCLIDEAN", "Jarak antara (0,0,0) dan (3,4,12).", "sqrt(9 + 16 + 144)", "13", 85, false],
+  ["SPASIAL 3D", "15. OKTAHEDRON", "Jumlah sisi polihedron reguler dual kubus.", "OCTAHEDRON", "8", 85, false],
+  ["AKSARA KUNO", "16. ELDER FUTHARK", "Rune ke-3 (Thurisaz) dalam transliterasi Latin.", "ᚠ ᚢ [?] ᚨ", "TH", 90, false],
+  ["AKSARA KUNO", "17. YUNANI KLASIK", "Huruf ke-21 alfabet Yunani (simbol PHI).", "Φ / φ", "PHI", 85, false],
+  ["AKSARA KUNO", "18. KAWI / NUSANTARA", "Sistem penanggalan prasasti kuno Nusantara.", "TAHUN [?]", "SAKA", 90, false],
+  ["AKSARA KUNO", "19. SUMERIA / PAKU", "Kota negara Sumeria kuno dengan ziggurat.", "U - R - U - K", "URUK", 85, false],
+  ["AKSARA KUNO", "20. MESIR KUNO", "Mata perlindungan Wedjat merujuk pada dewa mana?", "EYE OF [?]", "HORUS", 85, false],
+  ["KIMIA & FISIKA", "21. PELURUHAN ALPHA", "U-238 meluruh alpha menjadi isotop apa?", "238U -> 4He + ?", "TH234", 95, false],
+  ["KIMIA & FISIKA", "22. PLANCK", "Eksponen pangkat 10 (SI) konstanta Planck h.", "6.626 x 10^[?]", "-34", 85, false],
+  ["KIMIA & FISIKA", "23. ASAM KUAT", "Simbol kimia asam klorida.", "H + Cl", "HCL", 80, false],
+  ["KIMIA & FISIKA", "24. DOPPLER", "Sumber mendekat membuat frekuensi teramati menjadi?", "LEBIH [?]", "TINGGI", 80, false],
+  ["FORENSIK", "25. ALIBI KAMERA", "Korban 02:15. Saksi A klaim di lobi, log lift 02:14.", "SAKSI A / B / C", "A", 105, false],
+  ["FORENSIK", "26. PENDINGINAN", "Suhu 20C, tubuh 31C jam 06:00, turun 2C/jam.", "37C -> 31C", "03:00", 105, false],
+  ["FORENSIK", "27. TOKSIKOLOGI", "Bau almond pahit pada sampel lambung.", "CN-", "SIANIDA", 100, false],
+  ["FORENSIK", "28. BALISTIK", "Luka tembak masuk memanjang sudut 30°.", "TANGENSIAL / TEGAK", "TANGENSIAL", 100, false],
+  ["FORENSIK", "29. SINKRONISASI NTP", "Server +7 offset 10s, CCTV UTC 18:59:55.", "19:00:05 + 10s", "19:00:15", 105, false],
+  ["FORENSIK", "30. KARTU AKSES", "Badge #9 dipakai di 2 lokasi (1.8 km) dalam 1 menit.", "INDIKASI", "KLONING", 105, false],
+  ["JEBAKAN WAKTU", "31. AMBANG < 30s", "Hanya valid saat waktu bom < 30.0s. Ketik CHRONOS.", "TUNGGU < 30.0s", "CHRONOS", 65, true],
+  ["KRIPTOGRAFI", "32. ROT13", "Dekripsi 'CNFF' dengan ROT13.", "ROT13(CNFF)", "PASS", 90, false],
+  ["MATEMATIKA", "33. WILSON", "6! mod 7.", "(p-1)! mod p", "6", 85, false],
+  ["SPASIAL 3D", "34. NORMA VEKTOR", "|| (2, -3, 6) ||_2.", "sqrt(4 + 9 + 36)", "7", 85, false],
+  ["AKSARA KUNO", "35. RUNE TIWAZ", "Rune ke-17 Elder Futhark.", "ᛏ", "TIWAZ", 90, false],
+  ["KIMIA & FISIKA", "36. AVOGADRO", "Eksponen pangkat 10 konstanta Avogadro.", "6.022 x 10^[?]", "23", 85, false],
+  ["FORENSIK", "37. RIGOR MORTIS", "Puncak kekakuan awal umumnya sekitar jam ke-?", "JAM KE-[?]", "12", 95, false],
+  ["KRIPTOGRAFI", "38. BASE64", "Decode 'Vk9JRA=='.", "Vk9JRA==", "VOID", 85, false],
+  ["MATEMATIKA", "39. GEOMETRI", "Suku ke-5 dari 3, 6, 12, 24, ...", "a * r^(n-1)", "48", 85, false],
+  ["SPASIAL 3D", "40. DODECAHEDRON", "Jumlah rusuk dodecahedron reguler.", "12 SISI PENTAGON", "30", 90, false],
+  ["AKSARA KUNO", "41. HANACARAKA", "Aksara awal Jawa / Kawi.", "HA-NA-CA-RA-KA", "HA", 85, false],
+  ["KIMIA & FISIKA", "42. CAHAYA", "Nilai bulat (x10^8 m/s) di vakum.", "~3 x 10^8 m/s", "3", 80, false],
+  ["FORENSIK", "43. LUMINOL", "Reagen forensik berpendar biru pada darah.", "CHEMILUMINESCENCE", "LUMINOL", 95, false],
+  ["KRIPTOGRAFI", "44. ATBASH", "Cermin alfabet ATBASH dari 'Zebra' -> 4 huruf.", "A<->Z, B<->Y", "YVZI", 90, false],
+  ["MATEMATIKA", "45. PRIMA KEMBAR", "Pasangan prima kembar setelah (17, 19).", "(29, [?])", "31", 85, false],
+  ["SPASIAL 3D", "46. EULER V-E+F", "Untuk polihedron cembung, V - E + F = ?", "KARAKTERISTIK EULER", "2", 85, false],
+  ["AKSARA KUNO", "47. ANKH", "Arti simbol salib berlingkar Mesir Kuno.", "MESIR KUNO", "KEHIDUPAN", 85, false],
+  ["KIMIA & FISIKA", "48. KARBON-14", "Nomor massa isotop radiokarbon.", "C-[?]", "14", 85, false],
+  ["FORENSIK", "49. KUNCI AKHIR", "Kode verifikasi log enkripsi: AETHER.", "FINAL CHECK", "AETHER", 100, false],
+  ["INTI PRIMUS", "50. SEGEL PRIMUS", "Kata Latin yang berarti 'YANG PERTAMA'.", "3301 // Ω", "PRIMUS", 120, false]
 ];
 
-export { GATES_PART_1, fnvHash, fromB64 };
-    import * as THREE from "three";
-import { GATES_PART_1, fnvHash, fromB64 } from "./app-part1.js";
-
-const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
-
-const GATES_PART_2 = [
-  { id: 26, sector: "FORENSIK", title: "26. KURVA PENDINGINAN", brief: "Suhu ruangan 20C, tubuh 31C jam 06:00, turun 2C/jam. Estimasi jam kematian?", cipher: "37C -> 31C", h: fnvHash("03:00"), e: b64("03:00"), bomb: 105 },
-  { id: 27, sector: "FORENSIK", title: "27. JEJAK TOKSIKOLOGI", brief: "Bau almond pahit pada sampel lambung mengarah ke senyawa apa?", cipher: "CN-", h: fnvHash("SIANIDA"), e: b64("SIANIDA"), bomb: 100 },
-  { id: 28, sector: "FORENSIK", title: "28. BALISTIK SUDUT", brief: "Luka tembak masuk memanjang pada sudut 30 deg. Jenis tembakan?", cipher: "TANGENSIAL / TEGAK", h: fnvHash("TANGENSIAL"), e: b64("TANGENSIAL"), bomb: 100 },
-  { id: 29, sector: "FORENSIK", title: "29. SINKRONISASI NTP", brief: "Server +7 offset 10s, CCTV UTC 18:59:55. Waktu lokal?", cipher: "19:00:05 + 10s", h: fnvHash("19:00:15"), e: b64("19:00:15"), bomb: 105 },
-  { id: 30, sector: "FORENSIK", title: "30. KARTU AKSES GANDA", brief: "Badge #9 dipakai di ruang server 01:02 dan garasi 01:03 (jarak 1.8 km). Indikasi?", cipher: "DUPLIKASI / KLONING", h: fnvHash("KLONING"), e: b64("KLONING"), bomb: 105 },
-  { id: 31, sector: "JEBAKAN WAKTU", title: "31. AMBANG < 30 DETIK", brief: "Segel hanya merespons saat waktu bom < 30.0 detik. Masukkan: CHRONOS", cipher: "TUNGGU WAKTU KRITIS", h: fnvHash("CHRONOS"), e: b64("CHRONOS"), bomb: 65, requireUnder30: true },
-  { id: 32, sector: "KRIPTOGRAFI", title: "32. ROT18 CAMPURAN", brief: "Dekripsi 'CNFF' dengan ROT13.", cipher: "ROT13(CNFF)", h: fnvHash("PASS"), e: b64("PASS"), bomb: 90 },
-  { id: 33, sector: "MATEMATIKA", title: "33. FAKTORIAL MODULO", brief: "6! mod 7 (Teorema Wilson).", cipher: "(p-1)! mod p", h: fnvHash("6"), e: b64("6"), bomb: 85 },
-  { id: 34, sector: "SPASIAL 3D", title: "34. NORMA VEKTOR", brief: "|| (2, -3, 6) ||_2.", cipher: "sqrt(4 + 9 + 36)", h: fnvHash("7"), e: b64("7"), bomb: 85 },
-  { id: 35, sector: "AKSARA KUNO", title: "35. RUNE TIWAZ", brief: "Rune ke-17 Elder Futhark melambangkan keadilan & perang.", cipher: "ᛏ", h: fnvHash("TIWAZ"), e: b64("TIWAZ"), bomb: 90 },
-  { id: 36, sector: "KIMIA & FISIKA", title: "36. BILANGAN AVOGADRO", brief: "Eksponen pangkat 10 (mol^-1) konstanta Avogadro.", cipher: "6.022 x 10^[?]", h: fnvHash("23"), e: b64("23"), bomb: 85 },
-  { id: 37, sector: "FORENSIK", title: "37. RIGOR MORTIS", brief: "Kekakuan penuh rahang & leher umumnya memuncak sekitar jam ke berapa?", cipher: "JAM KE-[?]", h: fnvHash("12"), e: b64("12"), bomb: 95 },
-  { id: 38, sector: "KRIPTOGRAFI", title: "38. BASE64 LAPIS", brief: "Decode 'Vk9JRA=='.", cipher: "Vk9JRA==", h: fnvHash("VOID"), e: b64("VOID"), bomb: 85 },
-  { id: 39, sector: "MATEMATIKA", title: "39. DERET GEOMETRI", brief: "Suku ke-5 dari 3, 6, 12, 24, ...", cipher: "a * r^(n-1)", h: fnvHash("48"), e: b64("48"), bomb: 85 },
-  { id: 40, sector: "SPASIAL 3D", title: "40. DODECAHEDRON", brief: "Jumlah rusuk (edges) dodecahedron reguler.", cipher: "12 SISI PENTAGON", h: fnvHash("30"), e: b64("30"), bomb: 90 },
-  { id: 41, sector: "AKSARA KUNO", title: "41. AKSARA JAWA / KAWI", brief: "Pasangan/aksara awal Hanacaraka.", cipher: "HA-NA-CA-RA-KA", h: fnvHash("HA"), e: b64("HA"), bomb: 85 },
-  { id: 42, sector: "KIMIA & FISIKA", title: "42. KECEPATAN CAHAYA", brief: "Nilai bulat (x10^8 m/s) di vakum.", cipher: "~3 x 10^8 m/s", h: fnvHash("3"), e: b64("3"), bomb: 80 },
-  { id: 43, sector: "FORENSIK", title: "43. LUMINOL", brief: "Reagen forensik yang berpendar biru pada jejak hemoglobin.", cipher: "CHEMILUMINESCENCE", h: fnvHash("LUMINOL"), e: b64("LUMINOL"), bomb: 95 },
-  { id: 44, sector: "KRIPTOGRAFI", title: "44. ATBASH", brief: "Cermin alfabet ATBASH dari 'Zebra' -> 'YVZI' (4 huruf).", cipher: "A<->Z, B<->Y", h: fnvHash("YVZI"), e: b64("YVZI"), bomb: 90 },
-  { id: 45, sector: "MATEMATIKA", title: "45. PRIMA KEMBAR", brief: "Pasangan prima kembar setelah (17, 19).", cipher: "(29, [?])", h: fnvHash("31"), e: b64("31"), bomb: 85 },
-  { id: 46, sector: "SPASIAL 3D", title: "46. EULER V - E + F", brief: "Untuk polihedron cembung, V - E + F selalu sama dengan?", cipher: "KARAKTERISTIK EULER", h: fnvHash("2"), e: b64("2"), bomb: 85 },
-  { id: 47, sector: "AKSARA KUNO", title: "47. HIEROGLIF ANKH", brief: "Simbol salib berlingkar Mesir Kuno berarti apa?", cipher: "KEHIDUPAN", h: fnvHash("KEHIDUPAN"), e: b64("KEHIDUPAN"), bomb: 85 },
-  { id: 48, sector: "KIMIA & FISIKA", title: "48. NOMOR MASSA KARBON", brief: "Isotop standar penanggalan radiokarbon.", cipher: "C-[?]", h: fnvHash("14"), e: b64("14"), bomb: 85 },
-  { id: 49, sector: "FORENSIK", title: "49. MOTIF KUNCI TERAKHIR", brief: "Tiga saksi berbohong soal jam, satu log enkripsi valid. Kode akhir: AETHER", cipher: "FINAL CHECK", h: fnvHash("AETHER"), e: b64("AETHER"), bomb: 100 },
-  { id: 50, sector: "INTI PRIMUS", title: "50. GERBANG PENGUNCIAN", brief: "Segel terakhir 3301. Masukkan kata Latin 'PRIMUS'.", cipher: "3301 // Ω", h: fnvHash("PRIMUS"), e: b64("PRIMUS"), bomb: 120 }
-];
-
-const GATES = [...GATES_PART_1, ...GATES_PART_2];
+const GATES = RAW_GATES.map(([sector, title, brief, cipher, ans, bomb, requireUnder30], idx) => ({
+  id: idx + 1,
+  sector,
+  title,
+  brief,
+  cipher,
+  h: fnvHash(ans),
+  e: b64(ans),
+  bomb,
+  requireUnder30
+}));
 
 const els = {
-  canvas: document.getElementById("sceneCanvas"),
+  canvas: document.getElementById("webgl-canvas"),
   shell: document.getElementById("hudShell"),
+  stage: document.getElementById("stageContainer"),
   gateMeta: document.getElementById("gateMeta"),
-  bombReadout: document.getElementById("bombReadout"),
+  bombTimer: document.getElementById("bombTimer"),
   progressFill: document.getElementById("progressFill"),
-  phaseTag: document.getElementById("phaseTag"),
+  aspectTag: document.getElementById("aspectTag"),
   gateTitle: document.getElementById("gateTitle"),
   gateBrief: document.getElementById("gateBrief"),
   cipherPlate: document.getElementById("cipherPlate"),
@@ -446,44 +464,31 @@ let audioCtx = null;
 let audioEnabled = false;
 let completed = false;
 
-// --- THREE.JS 3D SCENE ---
 const renderer = new THREE.WebGLRenderer({ canvas: els.canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x050507, 0.055);
-
 const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(0, 0, 8.2);
 
-const ambient = new THREE.AmbientLight(0x3a2a16, 1.2);
-const goldLight = new THREE.PointLight(0xd4ab5a, 18, 28);
+scene.add(new THREE.AmbientLight(0x3a2a16, 1.2));
+const goldLight = new THREE.PointLight(0xc8a45d, 18, 28);
 goldLight.position.set(4, 3, 5);
-const bloodLight = new THREE.PointLight(0xc8232c, 22, 26);
+const bloodLight = new THREE.PointLight(0xd91e1e, 22, 26);
 bloodLight.position.set(-4, -2, 4);
-scene.add(ambient, goldLight, bloodLight);
+scene.add(goldLight, bloodLight);
 
 const polyWire = new THREE.Mesh(
   new THREE.IcosahedronGeometry(3.2, 1),
-  new THREE.MeshStandardMaterial({ color: 0xd4ab5a, wireframe: true, roughness: 0.35, metalness: 0.8 })
+  new THREE.MeshStandardMaterial({ color: 0xc8a45d, wireframe: true, metalness: 0.8, roughness: 0.35 })
 );
 const bombCore = new THREE.Mesh(
   new THREE.OctahedronGeometry(1.15, 0),
-  new THREE.MeshStandardMaterial({ color: 0xc8232c, emissive: 0x5c0910, roughness: 0.25, metalness: 0.85 })
+  new THREE.MeshStandardMaterial({ color: 0xd91e1e, emissive: 0x5c0910, metalness: 0.85, roughness: 0.25 })
 );
-const ringA = new THREE.Mesh(
-  new THREE.TorusGeometry(2.15, 0.05, 16, 90),
-  new THREE.MeshStandardMaterial({ color: 0xd4ab5a, metalness: 0.9, roughness: 0.2 })
-);
-const ringB = new THREE.Mesh(
-  new THREE.TorusGeometry(2.55, 0.035, 16, 90),
-  new THREE.MeshStandardMaterial({ color: 0xc8232c, metalness: 0.7, roughness: 0.3 })
-);
-ringB.rotation.x = Math.PI / 3;
-
 const bombGroup = new THREE.Group();
-bombGroup.add(polyWire, bombCore, ringA, ringB);
+bombGroup.add(polyWire, bombCore);
 scene.add(bombGroup);
 
 window.addEventListener("resize", () => {
@@ -492,7 +497,6 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// --- WEB AUDIO METRONOME ---
 function enableAudio() {
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -520,7 +524,7 @@ function playMetronome(freq = 720, dur = 0.06, gainVal = 0.08) {
   osc.stop(now + dur);
 }
 
-function triggerShake(msg, penaltySec = 0) {
+function triggerPenalty(msg, penaltySec = 12) {
   if (penaltySec > 0) {
     timeLeft = Math.max(0, timeLeft - penaltySec);
     totalPenalty += penaltySec;
@@ -542,7 +546,7 @@ function renderGate() {
   els.dossierBox.hidden = true;
   els.gateMeta.textContent = `GERBANG ${String(g.id).padStart(2, "0")} / 50`;
   els.progressFill.style.width = `${(g.id / 50) * 100}%`;
-  els.phaseTag.textContent = `SEKTOR ${g.sector}`;
+  els.aspectTag.textContent = `ASPEK: ${g.sector}`;
   els.gateTitle.textContent = g.title;
   els.gateBrief.textContent = g.brief;
   els.cipherPlate.textContent = g.cipher;
@@ -555,17 +559,17 @@ function renderGate() {
 function lockEnding() {
   completed = true;
   const stamp = new Date().toISOString();
-  const plat = (navigator.platform || navigator.userAgentData?.platform || "UNKNOWN").toUpperCase();
-  const coordSeed = `${Math.floor(100 + Math.random() * 899)}.${Math.floor(1000 + Math.random() * 8999)}`;
+  const plat = (navigator.platform || "UNKNOWN").toUpperCase();
+  const coord = `${Math.floor(100 + Math.random() * 899)}.${Math.floor(1000 + Math.random() * 8999)}`;
   els.dossierBox.hidden = false;
   els.dossierBox.textContent =
     `SEGEL 50/50 TERBUKA — KOORDINAT PERANGKAT TERKUNCI\n` +
-    `ID KANDIDAT: PRIMUS-${fnvHash(stamp + plat).toUpperCase()}\n` +
-    `VECTOR TELEMETRI: ${coordSeed} // ${plat}\n` +
-    `WAKTU LOCK: ${stamp}\n\n` +
+    `ID: PRIMUS-${fnvHash(stamp + plat).toUpperCase()}\n` +
+    `VECTOR: ${coord} // ${plat}\n` +
+    `WAKTU: ${stamp}\n\n` +
     `KAMI AKAN MENJEMPUTMU.`;
   els.statusLine.className = "status-line ok";
-  els.statusLine.textContent = "INISIASI SELESAI. JANGAN TUTUP SESI.";
+  els.statusLine.textContent = "INISIASI SELESAI.";
   playMetronome(528, 0.6, 0.14);
 }
 
@@ -578,7 +582,7 @@ els.resetGateBtn.addEventListener("click", () => {
 els.decoyInput.addEventListener("input", () => {
   if (els.decoyInput.value.trim().length > 0) {
     els.decoyInput.value = "";
-    triggerShake("JEBAKAN DECOY TERPICU! -12 DETIK.", 12);
+    triggerPenalty("DECOY TERPICU! -12 DETIK.", 12);
   }
 });
 
@@ -591,14 +595,12 @@ els.answerForm.addEventListener("submit", (e) => {
   const val = els.answerInput.value.trim().toUpperCase();
 
   if (g.requireUnder30 && timeLeft >= 30) {
-    triggerShake("TERLALU CEPAT. TUNGGU WAKTU BOM < 30 DETIK.", 12);
+    triggerPenalty("TERLALU CEPAT. TUNGGU < 30.0s.", 12);
     return;
   }
 
   const decoded = fromB64(g.e).toUpperCase();
-  const isValid = fnvHash(val) === g.h && val === decoded;
-
-  if (isValid) {
+  if (fnvHash(val) === g.h && val === decoded) {
     playMetronome(880, 0.18, 0.1);
     if (currentIndex < GATES.length - 1) {
       currentIndex += 1;
@@ -607,7 +609,7 @@ els.answerForm.addEventListener("submit", (e) => {
       lockEnding();
     }
   } else {
-    triggerShake("KUNCI DITOLAK. PENALTI -12 DETIK.", 12);
+    triggerPenalty("KUNCI DITOLAK. -12 DETIK.", 12);
   }
 });
 
@@ -622,10 +624,12 @@ function animate(now) {
     timeLeft = Math.max(0, timeLeft - dt);
     const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
     const secs = (timeLeft % 60).toFixed(1).padStart(4, "0");
-    els.bombReadout.textContent = `${mins}:${secs}`;
+    els.bombTimer.textContent = `${mins}:${secs}`;
 
     const isCritical = timeLeft < 10;
-    els.bombReadout.classList.toggle("critical", isCritical);
+    els.bombTimer.classList.toggle("critical", isCritical);
+    els.stage.classList.toggle("danger-border", isCritical);
+
     const intervalMs = isCritical ? 210 : 750;
     if (now - lastTickAt >= intervalMs) {
       lastTickAt = now;
@@ -633,7 +637,7 @@ function animate(now) {
     }
 
     if (timeLeft <= 0) {
-      triggerShake("WAKTU BOM HABIS. GERBANG DIRESET.", 0);
+      triggerPenalty("WAKTU HABIS. GERBANG DIRESET.", 0);
       renderGate();
     }
   }
@@ -642,12 +646,6 @@ function animate(now) {
   polyWire.rotation.y += dt * speed * 0.55;
   polyWire.rotation.x += dt * speed * 0.25;
   bombCore.rotation.y -= dt * speed * 1.1;
-  ringA.rotation.z += dt * speed * 0.9;
-  ringB.rotation.y -= dt * speed * 0.8;
-  const pulse = 1 + Math.sin(now * (timeLeft < 10 ? 0.025 : 0.006)) * 0.08;
-  bombCore.scale.setScalar(pulse);
-  bloodLight.intensity = timeLeft < 10 ? 34 + Math.sin(now * 0.04) * 14 : 18;
-
   renderer.render(scene, camera);
 }
 
