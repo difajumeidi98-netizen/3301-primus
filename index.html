@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3301 // UJIAN PERTAMA</title>
+  <!-- 
+    ============================================================
+    SELAMAT DATANG, PENCARI KEBENARAN.
+    PETUNJUK GERBANG 01:
+    Terjemahkan kode biner di layar ke huruf ASCII (LUX).
+    ============================================================
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --text: #d4d4d0;
+      --muted: #5e5e5a;
+      --gold: #a88f59;
+      --danger: #9e2a2b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .wrapper { max-width: 540px; width: 100%; animation: fadeIn 2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .emblem {
+      width: 110px; height: 110px; margin: 0 auto 28px; opacity: 0.85;
+      transition: transform 1.5s ease, filter 1s ease;
+    }
+    .emblem:hover {
+      transform: rotate(180deg);
+      filter: drop-shadow(0 0 8px rgba(168, 143, 89, 0.5));
+    }
+    .latin-header {
+      font-family: 'Cinzel', serif; font-size: 1.25rem; letter-spacing: 5px;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .riddle-text {
+      font-size: 0.95rem; line-height: 1.75; color: var(--text);
+      margin-bottom: 24px; white-space: pre-line;
+    }
+    .cipher-box {
+      border: 1px solid #222; background: #0a0a0a; padding: 14px;
+      font-size: 0.9rem; letter-spacing: 2px; color: var(--muted);
+      margin-bottom: 28px; user-select: all;
+    }
+    .input-group { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    input[type="text"] {
+      background: transparent; border: none; border-bottom: 1px solid var(--muted);
+      color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 1.1rem;
+      text-align: center; padding: 10px 16px; width: 240px; letter-spacing: 4px;
+      text-transform: uppercase; outline: none; transition: border-color 0.3s;
+    }
+    input[type="text"]:focus { border-bottom-color: var(--gold); }
+    button {
+      background: transparent; border: 1px solid var(--muted); color: var(--muted);
+      font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; letter-spacing: 3px;
+      padding: 10px 26px; cursor: pointer; transition: all 0.3s; margin-top: 6px;
+    }
+    button:hover { border-color: var(--gold); color: var(--gold); }
+    .status { margin-top: 18px; font-size: 0.8rem; letter-spacing: 2px; min-height: 20px; color: var(--danger); }
+    .footer-num { position: fixed; bottom: 16px; font-size: 0.75rem; letter-spacing: 4px; color: #262624; }
+  </style>
+</head>
+<body>
+  <div class="wrapper" id="mainContainer">
+    <svg class="emblem" id="emblemSvg" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+      <circle cx="50" cy="50" r="46" stroke="#a88f59" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="50" cy="50" r="34" stroke="#5e5e5a" stroke-width="1"/>
+      <polygon points="50,12 85,73 15,73" stroke="#d4d4d0" stroke-width="1.2"/>
+      <polygon points="50,88 85,27 15,27" stroke="#a88f59" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="50" cy="50" r="4" fill="#a88f59"/>
+    </svg>
+    <div class="latin-header" id="stageTitle">INITIUM</div>
+    <div class="riddle-text" id="stageText">
+      Halo. Kami sedang mencari individu dengan kecerdasan tinggi.
+      Untuk menemukan kami, kamu harus memecahkan ujian ini.
+
+      Di dalam kegelapan, hanya ada satu hal yang memandu langkah pertama.
+    </div>
+    <div class="cipher-box" id="cipherDisplay">01001100 01010101 01011000</div>
+    <div class="input-group" id="inputArea">
+      <input type="text" id="answerInput" placeholder="MASUKKAN KUNCI" autocomplete="off" />
+      <button onclick="checkKey()">VERIFIKASI</button>
+    </div>
+    <div class="status" id="statusMsg"></div>
+  </div>
+  <div class="footer-num" id="footerCode">761 // 3301</div>
+
+  <script>
+    let currentStage = 1;
+    let audioCtx;
+    function playMysticTone(freq1, freq2) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc1.type = 'sine'; osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq1, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(freq2, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+        osc1.connect(gain); osc2.connect(gain); gain.connect(audioCtx.destination);
+        osc1.start(); osc2.start();
+        osc1.stop(audioCtx.currentTime + 2.2); osc2.stop(audioCtx.currentTime + 2.2);
+      } catch (e) {}
+    }
+    document.getElementById('answerInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkKey();
+    });
+    function checkKey() {
+      const input = document.getElementById('answerInput').value.trim().toUpperCase();
+      const status = document.getElementById('statusMsg');
+      if (currentStage === 1) {
+        if (input === 'LUX') {
+          playMysticTone(220, 330);
+          currentStage = 2;
+          document.getElementById('answerInput').value = '';
+          status.innerText = '';
+          document.getElementById('stageTitle').innerText = 'GERBANG II // PRIMUS';
+          document.getElementById('stageText').innerText = 
+            "Cahaya telah terbuka.\n\nKami terikat oleh bilangan prima yang tidak dapat dibagi oleh siapa pun kecuali dirinya sendiri.\nSebutkan empat digit angka utama yang memanggilmu ke tempat ini.";
+          document.getElementById('cipherDisplay').innerText = "III - III - 0 - I";
+        } else {
+          playMysticTone(90, 95);
+          status.innerText = "KUNCI SALAH. PERIKSA KEMBALI.";
+        }
+      } else if (currentStage === 2) {
+        if (input === '3301') {
+          playMysticTone(432, 528);
+          currentStage = 3;
+          const now = new Date();
+          const timestamp = now.toLocaleDateString('id-ID') + ' // ' + now.toTimeString().split(' ')[0];
+          document.getElementById('stageTitle').innerText = 'TERVERIFIKASI';
+          document.getElementById('stageText').innerText = 
+            "Selamat. Kamu telah melewati saringan pertama.\n\nSebagian besar orang hanya melihat layar hitam dan pergi.\nKamu memilih untuk mencari tahu.\n\nTetaplah waspada. Kami akan menghubungimu kembali.";
+          document.getElementById('cipherDisplay').style.color = '#a88f59';
+          document.getElementById('cipherDisplay').innerText = "JEJAK DICATAT: " + timestamp;
+          document.getElementById('inputArea').style.display = 'none';
+          status.style.color = '#a88f59';
+          status.innerText = "UJIAN SELESAI. MENUNGGU TAHAP BERIKUTNYA.";
+        } else {
+          playMysticTone(85, 88);
+          status.innerText = "ANGKA TIDAK SESUAI.";
+        }
+      }
+    }
+  </script>
+</body>
+  </html>
+        
