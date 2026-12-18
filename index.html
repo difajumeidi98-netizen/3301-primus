@@ -3,37 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3301 // PRIMUS EXTREMA</title>
-  <!--
-    ====================================================================
-    [ ARSIP TERLARANG 3301 - JANGAN SEBARKAN ]
-    KUNCI 1: LUX | KUNCI 2: 3301 | KUNCI 3: TAO | KUNCI 4: 144
-    KUNCI 5: TENET | KUNCI 6: 761 | KUNCI 7: VOID
-    ====================================================================
-  -->
+  <title>3301 // PRIMUS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@400;600&family=Share+Tech+Mono&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Javanese:wght@500&family=Noto+Serif+SC:wght@500&family=Share+Tech+Mono&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #040404;
-      --text: #cfcfc9;
-      --muted: #555550;
-      --gold: #b5985a;
+      --bg: #050505;
+      --panel: #0c0c0b;
+      --text: #d4d4cd;
+      --muted: #66665f;
+      --gold: #c2a35f;
       --blood: #a81c1c;
+      --ok: #5f9e7a;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Share Tech Mono', monospace;
       min-height: 100vh;
@@ -44,471 +33,352 @@
       padding: 20px;
       text-align: center;
       overflow-x: hidden;
-      position: relative;
     }
-
-    /* Efek Garis CRT Halus */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.32) 50%);
       background-size: 100% 3px;
       pointer-events: none;
-      z-index: 50;
+      z-index: 40;
     }
-
     .top-bar {
       position: fixed;
-      top: 14px;
-      width: 90%;
-      max-width: 600px;
+      top: 12px;
+      width: 92%;
+      max-width: 680px;
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--muted);
       letter-spacing: 2px;
-      z-index: 20;
     }
-
     .wrapper {
-      max-width: 560px;
       width: 100%;
+      max-width: 640px;
+      background: var(--panel);
+      border: 1px solid #22221f;
+      padding: 24px 20px;
       z-index: 10;
-      animation: fadeIn 1.5s ease;
     }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .shake {
-      animation: shakeAnim 0.35s ease;
-    }
-
+    .shake { animation: shakeAnim 0.35s ease; }
     @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
+      0%,100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
       40% { transform: translateX(8px); }
       60% { transform: translateX(-5px); }
       80% { transform: translateX(5px); }
     }
-
-    .emblem {
-      width: 115px;
-      height: 115px;
-      margin: 0 auto 20px;
-      transition: transform 2s ease;
-    }
-
-    .latin-header {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      letter-spacing: 5px;
+    .glyph {
+      font-size: 2rem;
       color: var(--gold);
+      margin-bottom: 6px;
+      min-height: 40px;
+    }
+    .title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .riddle {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      white-space: pre-line;
       margin-bottom: 14px;
     }
-
-    .sacred-glyph {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      margin-bottom: 12px;
-      text-shadow: 0 0 12px rgba(181, 152, 90, 0.35);
-      display: none;
-    }
-
-    .riddle-text {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 20px;
-      white-space: pre-line;
-    }
-
-    .cipher-box {
-      border: 1px solid #1f1f1d;
-      background: #090908;
-      padding: 14px;
-      font-size: 0.88rem;
+    .cipher {
+      background: #070706;
+      border: 1px solid #262622;
+      padding: 12px;
+      color: #a6a69c;
       letter-spacing: 2px;
-      color: #8c8c84;
-      margin-bottom: 22px;
-      line-height: 1.6;
-      user-select: all;
       white-space: pre-line;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
     }
-
-    .input-group {
+    .mini-game {
+      margin: 12px auto 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 52px);
+      gap: 6px;
+    }
+    .cell, .card, .dial-btn {
+      background: #11110f;
+      border: 1px solid #3a3a34;
+      color: var(--text);
+      padding: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cell.active, .card.open, .card.matched {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #1a1710;
+    }
+    .controls {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-
-    input[type="text"] {
+    input {
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--muted);
       color: var(--text);
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1.05rem;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 3px;
       text-align: center;
-      padding: 10px 14px;
-      width: 260px;
-      letter-spacing: 4px;
       text-transform: uppercase;
+      padding: 8px 12px;
+      width: 260px;
       outline: none;
-      transition: border-color 0.3s;
     }
-
-    input[type="text"]:focus {
-      border-bottom-color: var(--gold);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
+    input:focus { border-bottom-color: var(--gold); }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     button {
       background: transparent;
       border: 1px solid var(--muted);
-      color: var(--muted);
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 2.5px;
-      padding: 10px 20px;
+      color: var(--text);
+      padding: 8px 14px;
       cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    button:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    button.audio-btn {
-      border-color: #3a3528;
-      color: var(--gold);
-      display: none;
-    }
-
-    .status {
-      margin-top: 16px;
-      font-size: 0.78rem;
       letter-spacing: 2px;
-      min-height: 20px;
-      color: var(--blood);
+      font-family: inherit;
+      font-size: 0.78rem;
     }
-
-    .footer-num {
+    button:hover { border-color: var(--gold); color: var(--gold); }
+    .status { min-height: 20px; margin-top: 12px; font-size: 0.8rem; color: var(--blood); }
+    .status.ok { color: var(--ok); }
+    .footer {
       position: fixed;
-      bottom: 14px;
+      bottom: 10px;
       font-size: 0.72rem;
-      letter-spacing: 4px;
-      color: #2b2b28;
-      z-index: 20;
+      letter-spacing: 3px;
+      color: #3a3a35;
     }
   </style>
 </head>
 <body>
   <div class="top-bar">
-    <span id="stageIndicator">GERBANG I / VII</span>
-    <span id="liveClock">00:00:00</span>
+    <span id="lvlLabel">GERBANG 1 / 30</span>
+    <span id="clock">00:00:00</span>
   </div>
 
-  <div class="wrapper" id="mainContainer">
-    <svg class="emblem" id="emblemSvg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="60" cy="60" r="54" stroke="#b5985a" stroke-width="1" stroke-dasharray="2 4" />
-      <circle cx="60" cy="60" r="42" stroke="#44443f" stroke-width="1" />
-      <polygon points="60,10 103,85 17,85" stroke="#cfcfc9" stroke-width="1.1" />
-      <polygon points="60,110 103,35 17,35" stroke="#b5985a" stroke-width="0.9" opacity="0.7" />
-      <rect x="42" y="42" width="36" height="36" transform="rotate(45 60 60)" stroke="#a81c1c" stroke-width="0.8" />
-      <circle cx="60" cy="60" r="4" fill="#b5985a" />
-    </svg>
-
-    <div class="sacred-glyph" id="glyphBox">道</div>
-    <div class="latin-header" id="stageTitle">I. INITIUM // UJIAN AWAL</div>
-
-    <div class="riddle-text" id="stageText">Kami mengawasi dari balik angka dan bayangan.
-Banyak yang melihat, sedikit yang memahami.
-
-Terjemahkan bahasa mesin di bawah ini menjadi satu kata Latin (3 huruf) yang berarti "Cahaya".</div>
-
-    <div class="cipher-box" id="cipherDisplay">01001100 01010101 01011000</div>
-
-    <div class="input-group" id="inputArea">
-      <input type="text" id="answerInput" placeholder="KATA KUNCI" autocomplete="off" />
-      <div class="btn-row">
-        <button type="button" onclick="checkKey()">VERIFIKASI</button>
-        <button type="button" class="audio-btn" id="morseBtn" onclick="playMorse761()">PUTAR FREKUENSI</button>
+  <main class="wrapper" id="box">
+    <div class="glyph" id="glyph"></div>
+    <div class="title" id="title"></div>
+    <div class="riddle" id="riddle"></div>
+    <div class="cipher" id="cipher"></div>
+    <div class="mini-game" id="miniGame"></div>
+    <div class="controls" id="controls">
+      <input id="answer" type="text" placeholder="JAWABAN / KODE" autocomplete="off" />
+      <div class="btns">
+        <button type="button" onclick="submitAnswer()">VERIFIKASI</button>
+        <button type="button" onclick="playPulse()">FREKUENSI</button>
+        <button type="button" onclick="jumpLevel(-1)">PREV</button>
+        <button type="button" onclick="jumpLevel(1)">NEXT</button>
       </div>
     </div>
+    <div class="status" id="status"></div>
+  </main>
 
-    <div class="status" id="statusMsg"></div>
-  </div>
+  <div class="footer">3301-PRIMUS // 30 GATES</div>
 
-  <div class="footer-num" id="footerCode">PRIMUS // 761 - 3301</div>
-
+  <script src="levels-16-30.js"></script>
   <script>
-    let stage = 1;
     let audioCtx;
+    let current = 0;
 
-    function updateClock() {
-      const clockEl = document.getElementById('liveClock');
-      if (clockEl) {
-        clockEl.innerText = new Date().toTimeString().split(' ')[0];
-      }
-    }
+    const LEVELS_1_15 = [
+      { id:1, glyph:"ᬓ", title:"I. BINER CAHAYA", text:"Terjemahkan biner ASCII 3 huruf Latin (Cahaya).", cipher:"01001100 01010101 01011000", ans:"LUX", type:"text" },
+      { id:2, glyph:"ᚠ", title:"II. PRIMA 3301", text:"Angka prima ikonik Cicada.", cipher:"III • III • Ø • I", ans:"3301", type:"text" },
+      { id:3, glyph:"道", title:"III. AKSARA DAO", text:"Pelafalan aksara Tao (3 huruf).", cipher:"無極而太極", ans:["TAO","DAO"], type:"text" },
+      { id:4, glyph:"Φ", title:"IV. FIBONACCI", text:"Lanjutkan deret spiral.", cipher:"1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, [?]", ans:"144", type:"text" },
+      { id:5, glyph:"𓂀", title:"V. KOTAK SATOR", text:"Kata tengah palindrom Pompeii.", cipher:"SATOR / AREPO / [?] / OPERA / ROTAS", ans:"TENET", type:"text" },
+      { id:6, glyph:"•••", title:"VI. MORSE 761", text:"Terjemahkan Morse 3 digit.", cipher:"--...   -....   .----", ans:"761", type:"text" },
+      { id:7, glyph:"空", title:"VII. KEHAMPAAN", text:"Kata Inggris 4 huruf untuk kekosongan.", cipher:"EX NIHILO NIHIL FIT", ans:"VOID", type:"text" },
+      { id:8, glyph:"⚙", title:"VIII. RODA PUTAR", text:"Putar roda ke simbol RUNE (klik hingga RUNE).", cipher:"TARGET: RUNE", ans:"RUNE", type:"dial", options:["ALPHA","RUNE","SOL","NYX"] },
+      { id:9, glyph:"🕰", title:"IX. JAM KUNO", text:"Cocokkan jam simbol kuno ke XII (12).", cipher:"JARUM: VI -> IX -> XII", ans:"12", type:"dial", options:["3","6","9","12"] },
+      { id:10, glyph:"🃏", title:"X. KARTU MEMORI", text:"Temukan 2 pasangan kartu kuno untuk membuka gerbang.", cipher:"PAIR MATCH: 2/2", ans:"MATCHED", type:"memory", pairs:["ᚠ","𓂀"] },
+      { id:11, glyph:"⊞", title:"XI. GRID SPASIAL", text:"Aktifkan diagonal utama (sel 1, 6, 11, 16).", cipher:"4x4 DIAGONAL", ans:"0,5,10,15", type:"grid" },
+      { id:12, glyph:"⚗", title:"XII. KIMIA RUMUS", text:"Simbol kimia Emas (Aurum).", cipher:"Au // Z = 79", ans:"AU", type:"text" },
+      { id:13, glyph:"∑", title:"XIII. RUMUS PRIMA", text:"Jumlah 3 bilangan prima pertama (2+3+5).", cipher:"Σ(p1..p3)", ans:"10", type:"text" },
+      { id:14, glyph:"𒀭", title:"XIV. AKSARA PAKU", text:"Kota kuno Mesopotamia (2 suku kata).", cipher:"UR-UK -> [?]", ans:"URUK", type:"text" },
+      { id:15, glyph:"ᮞ", title:"XV. SUNDA KUNO", text:"Arah mata angin utama (Timur / Utara).", cipher:"PURWA -> [?]", ans:"TIMUR", type:"text" }
+    ];
 
-    updateClock();
-    setInterval(updateClock, 1000);
+    const ALL_LEVELS = [...LEVELS_1_15, ...(window.LEVELS_16_30 || [])];
+    let dialIndex = 0;
+    let selectedGrid = new Set();
+    let flipped = [];
+    let matchedPairs = 0;
 
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-    }
+    setInterval(() => {
+      document.getElementById("clock").innerText = new Date().toTimeString().split(" ")[0];
+    }, 1000);
 
-    function playTone(f1, f2, dur = 1.8) {
+    function playPulse(freq = 440) {
       try {
-        initAudio();
-        if (!audioCtx) return;
-
-        const now = audioCtx.currentTime;
-        const o1 = audioCtx.createOscillator();
-        const o2 = audioCtx.createOscillator();
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-
-        o1.type = 'sine';
-        o2.type = 'sawtooth';
-        o1.frequency.setValueAtTime(f1, now);
-        o2.frequency.setValueAtTime(f2, now);
-
-        g.gain.setValueAtTime(0.05, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-        o1.connect(g);
-        o2.connect(g);
-        g.connect(audioCtx.destination);
-
-        o1.start(now);
-        o2.start(now);
-        o1.stop(now + dur);
-        o2.stop(now + dur);
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.45);
       } catch (e) {}
     }
 
-    // Audio Sandi Morse untuk 761 (--... -.... .----)
-    function playMorse761() {
-      try {
-        initAudio();
-        if (!audioCtx) return;
+    function renderLevel() {
+      const lvl = ALL_LEVELS[current];
+      document.getElementById("lvlLabel").innerText = `GERBANG ${lvl.id} / ${ALL_LEVELS.length}`;
+      document.getElementById("glyph").innerText = lvl.glyph;
+      document.getElementById("title").innerText = lvl.title;
+      document.getElementById("riddle").innerText = lvl.text;
+      document.getElementById("cipher").innerText = lvl.cipher;
+      document.getElementById("answer").value = "";
+      document.getElementById("status").className = "status";
+      document.getElementById("status").innerText = "";
 
-        // 1 = dash (-), 0 = dot (.)
-        const pattern = [
-          1, 1, 0, 0, 0, // 7: --...
-          1, 0, 0, 0, 0, // 6: -....
-          0, 1, 1, 1, 1  // 1: .----
-        ];
+      const mg = document.getElementById("miniGame");
+      mg.innerHTML = "";
+      dialIndex = 0;
+      selectedGrid.clear();
+      flipped = [];
+      matchedPairs = 0;
 
-        let t = audioCtx.currentTime + 0.1;
-        pattern.forEach((bit, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const len = bit === 1 ? 0.28 : 0.1;
-
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(528, t);
-
-          gain.gain.setValueAtTime(0.08, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + len);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(t);
-          osc.stop(t + len);
-
-          t += len + (idx % 5 === 4 ? 0.45 : 0.12);
+      if (lvl.type === "dial") {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dial-btn";
+        btn.innerText = `RODA: ${lvl.options[0]}`;
+        btn.onclick = () => {
+          dialIndex = (dialIndex + 1) % lvl.options.length;
+          btn.innerText = `RODA: ${lvl.options[dialIndex]}`;
+          document.getElementById("answer").value = lvl.options[dialIndex];
+          playPulse(520);
+        };
+        mg.appendChild(btn);
+      } else if (lvl.type === "grid") {
+        const wrap = document.createElement("div");
+        wrap.className = "grid-4";
+        for (let i = 0; i < 16; i++) {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cell";
+          cell.innerText = i + 1;
+          cell.onclick = () => {
+            if (selectedGrid.has(i)) selectedGrid.delete(i);
+            else selectedGrid.add(i);
+            cell.classList.toggle("active");
+            document.getElementById("answer").value = [...selectedGrid].sort((a,b)=>a-b).join(",");
+          };
+          wrap.appendChild(cell);
+        }
+        mg.appendChild(wrap);
+      } else if (lvl.type === "memory") {
+        const deck = [...lvl.pairs, ...lvl.pairs].sort(() => Math.random() - 0.5);
+        deck.forEach((sym) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "card";
+          card.dataset.sym = sym;
+          card.innerText = "?";
+          card.onclick = () => {
+            if (card.classList.contains("matched") || flipped.includes(card)) return;
+            card.innerText = sym;
+            card.classList.add("open");
+            flipped.push(card);
+            if (flipped.length === 2) {
+              const [a, b] = flipped;
+              if (a.dataset.sym === b.dataset.sym) {
+                a.classList.add("matched"); b.classList.add("matched");
+                matchedPairs++;
+                playPulse(660);
+                if (matchedPairs === lvl.pairs.length) {
+                  document.getElementById("answer").value = "MATCHED";
+                }
+              } else {
+                setTimeout(() => {
+                  a.innerText = "?"; b.innerText = "?";
+                  a.classList.remove("open"); b.classList.remove("open");
+                }, 400);
+              }
+              flipped = [];
+            }
+          };
+          mg.appendChild(card);
         });
-      } catch (e) {}
-    }
-
-    function triggerError(msg) {
-      playTone(75, 82, 0.8);
-      if (navigator.vibrate) {
-        navigator.vibrate([100, 50, 100]);
-      }
-      const box = document.getElementById('mainContainer');
-      box.classList.remove('shake');
-      void box.offsetWidth;
-      box.classList.add('shake');
-      document.getElementById('statusMsg').innerText = msg;
-    }
-
-    document.getElementById('answerInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkKey();
-    });
-
-    function checkKey() {
-      const val = document.getElementById('answerInput').value.trim().toUpperCase();
-      const status = document.getElementById('statusMsg');
-      const glyph = document.getElementById('glyphBox');
-      const emblem = document.getElementById('emblemSvg');
-
-      if (stage === 1) {
-        if (val === 'LUX') {
-          playTone(220, 330);
-          stage = 2;
-          emblem.style.transform = 'rotate(60deg)';
-          document.getElementById('stageIndicator').innerText = 'GERBANG II / VII';
-          document.getElementById('stageTitle').innerText = 'II. NUMERUS PRIMUS';
-          document.getElementById('stageText').innerText =
-            'Cahaya menyingkap tirai pertama.\n\n' +
-            'Kami hanya tunduk pada bilangan prima yang tidak terbagi.\n' +
-            'Gabungkan angka Romawi dan ketiadaan di bawah ini menjadi 4 digit kunci.';
-          document.getElementById('cipherDisplay').innerText = 'III  •  III  •  Ø  •  I';
-          resetInput();
-        } else {
-          triggerError('SALAH. TERJEMAHKAN BINER KE HURUF (3 HURUF).');
-        }
-      } else if (stage === 2) {
-        if (val === '3301') {
-          playTone(261, 392);
-          stage = 3;
-          emblem.style.transform = 'rotate(120deg)';
-          glyph.style.display = 'block';
-          glyph.innerText = '道';
-          document.getElementById('stageIndicator').innerText = 'GERBANG III / VII';
-          document.getElementById('stageTitle').innerText = 'III. AKSARA KUNO TIMUR';
-          document.getElementById('stageText').innerText =
-            'Sebelum angka diciptakan, para pertapa kuno menyebut asal mula segala sesuatu dengan satu aksara di atas.\n\n' +
-            'Tuliskan pelafalan 3 hurufnya (Awalan T atau D).';
-          document.getElementById('cipherDisplay').innerText = '無極而太極 — JALAN KEBENARAN MUTLAK (3 HURUF)';
-          resetInput();
-        } else {
-          triggerError('ANGKA DITOLAK. BUKAN BILANGAN YANG KAMI CARI.');
-        }
-      } else if (stage === 3) {
-        if (val === 'TAO' || val === 'DAO') {
-          playTone(293, 440);
-          stage = 4;
-          emblem.style.transform = 'rotate(180deg)';
-          glyph.innerText = 'Φ = 1.618';
-          document.getElementById('stageIndicator').innerText = 'GERBANG IV / VII';
-          document.getElementById('stageTitle').innerText = 'IV. RASIO EMAS ALAM';
-          document.getElementById('stageText').innerText =
-            'Alam semesta tumbuh mengikuti pola matematika rahasia.\n' +
-            'Lanjutkan deret spiral kuno di bawah ini untuk membuka kunci keempat.';
-          document.getElementById('cipherDisplay').innerText = '1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, [ ? ]';
-          resetInput();
-        } else {
-          triggerError('AKSARA TIDAK TERBACA. CARI ARTI HURUF MANDARIN DI ATAS.');
-        }
-      } else if (stage === 4) {
-        if (val === '144') {
-          playTone(329, 493);
-          stage = 5;
-          emblem.style.transform = 'rotate(240deg)';
-          glyph.innerText = '卍 / ✠';
-          document.getElementById('stageIndicator').innerText = 'GERBANG V / VII';
-          document.getElementById('stageTitle').innerText = 'V. PRASASTI KUNO POMPEII';
-          document.getElementById('stageText').innerText =
-            'Peninggalan sakral batu tua menyimpan lima kata palindrom yang dapat dibaca dari segala arah.\n' +
-            'Sebutkan kata sakral yang berada tepat di jantung kotak ini.';
-          document.getElementById('cipherDisplay').innerText =
-            'S A T O R\nA R E P O\n[ ? ? ? ? ? ]\nO P E R A\nR O T A S';
-          resetInput();
-        } else {
-          triggerError('HITUNGAN MELESET. JUMLAHKAN DUA ANGKA TERAKHIR.');
-        }
-      } else if (stage === 5) {
-        if (val === 'TENET') {
-          playTone(349, 523);
-          stage = 6;
-          emblem.style.transform = 'rotate(300deg)';
-          glyph.innerText = '((( • )))';
-          document.getElementById('morseBtn').style.display = 'inline-block';
-          document.getElementById('stageIndicator').innerText = 'GERBANG VI / VII';
-          document.getElementById('stageTitle').innerText = 'VI. FREKUENSI TERSEMBUNYI';
-          document.getElementById('stageText').innerText =
-            'Mata bisa ditipu, namun gelombang suara tidak berbohong.\n' +
-            'Dengarkan transmisi Morse atau pecahkan simbol titik-garis untuk menemukan 3 digit bilangan prima kembar.';
-          document.getElementById('cipherDisplay').innerText = '--...   -....   .----';
-          resetInput();
-        } else {
-          triggerError('PRASASTI TETAP TERKUNCI.');
-        }
-      } else if (stage === 6) {
-        if (val === '761') {
-          playTone(392, 587);
-          stage = 7;
-          emblem.style.transform = 'rotate(360deg)';
-          glyph.innerText = '空';
-          document.getElementById('morseBtn').style.display = 'none';
-          document.getElementById('stageIndicator').innerText = 'GERBANG VII / VII';
-          document.getElementById('stageTitle').innerText = 'VII. AMBANG KEHAMPAAN';
-          document.getElementById('stageText').innerText =
-            'Kamu hampir tiba di titik akhir.\n' +
-            'Aksara di atas (Kū / Wu) melambangkan kekosongan mutlak tempat segala sesuatu bermula.\n\n' +
-            'Tuliskan satu kata Inggris (4 huruf) untuk kekosongan tersebut.';
-          document.getElementById('cipherDisplay').innerText = 'EX NIHILO NIHIL FIT — [ 4 HURUF ]';
-          resetInput();
-        } else {
-          triggerError('FREKUENSI TIDAK SINKRON. PERIKSA BAGIAN BAWAH LAYAR.');
-        }
-      } else if (stage === 7) {
-        if (val === 'VOID') {
-          playTone(432, 648, 3.5);
-          const now = new Date();
-          const stamp = now.toLocaleDateString('id-ID') + ' // ' + now.toTimeString().split(' ')[0];
-          const ua = navigator.platform || navigator.userAgentData?.platform || 'PERANGKAT TERDETEKSI';
-          glyph.innerText = '◈ 3301 ◈';
-          document.getElementById('stageIndicator').innerText = 'STATUS: TERPILIH';
-          document.getElementById('stageTitle').innerText = 'INISIASI SELESAI';
-          document.getElementById('stageTitle').style.color = '#a81c1c';
-          document.getElementById('stageText').innerText =
-            'SELAMAT. KAMU TELAH MENEMBUS KETUJUH GERBANG.\n\n' +
-            'Dari ribuan mata yang melintas, hanya segelintir yang memiliki kesabaran untuk memecahkan bahasa kuno dan matematika kami.\n\n' +
-            'Jejak digitalmu telah diarsipkan. Jangan beri tahu siapa pun kunci yang telah kamu temukan.';
-          document.getElementById('cipherDisplay').style.borderColor = '#b5985a';
-          document.getElementById('cipherDisplay').style.color = '#b5985a';
-          document.getElementById('cipherDisplay').innerText =
-            'ID KANDIDAT: #00' + Math.floor(100 + Math.random() * 899) + '\n' +
-            'WAKTU AKSES: ' + stamp + '\n' +
-            'SISTEM: ' + String(ua).toUpperCase();
-          document.getElementById('inputArea').style.display = 'none';
-          status.style.color = '#b5985a';
-          status.innerText = 'KAMI AKAN MENEMUKANMU.';
-        } else {
-          triggerError('KEHAMPAAN MENOLAK JAWABANMU.');
-        }
       }
     }
 
-    function resetInput() {
-      document.getElementById('answerInput').value = '';
-      document.getElementById('statusMsg').innerText = '';
+    function submitAnswer() {
+      const lvl = ALL_LEVELS[current];
+      const val = document.getElementById("answer").value.trim().toUpperCase();
+      const valid = Array.isArray(lvl.ans) ? lvl.ans.includes(val) : val === lvl.ans;
+      const status = document.getElementById("status");
+
+      if (valid) {
+        playPulse(784);
+        status.className = "status ok";
+        status.innerText = "GERBANG TERBUKA.";
+        if (current < ALL_LEVELS.length - 1) {
+          current++;
+          setTimeout(renderLevel, 450);
+        } else {
+          status.innerText = "30/30 GERBANG SELESAI. PRIMUS TERBUKA.";
+        }
+      } else {
+        playPulse(90);
+        if (navigator.vibrate) navigator.vibrate([90, 40, 90]);
+        const box = document.getElementById("box");
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+        status.className = "status";
+        status.innerText = "KUNCI DITOLAK.";
+      }
     }
+
+    function jumpLevel(delta) {
+      current = (current + delta + ALL_LEVELS.length) % ALL_LEVELS.length;
+      renderLevel();
+    }
+
+    renderLevel();
   </script>
 </body>
-        </html>
-        
+</html>
+window.LEVELS_16_30 = [
+  { id:16, glyph:"ᮎ", title:"XVI. AKSARA JAWA", text:"Huruf vokal pertama aksara Jawa (Ha-Na-Ca-Ra-Ka).", cipher:"ꦲ -> [?]", ans:"HA", type:"text" },
+  { id:17, glyph:"⚛", title:"XVII. KIMIA AIR", text:"Rumus molekul air.", cipher:"H2 + O -> [?]", ans:"H2O", type:"text" },
+  { id:18, glyph:"√", title:"XVIII. AKAR KUADRAT", text:"Akar kuadrat dari 289.", cipher:"√289", ans:"17", type:"text" },
+  { id:19, glyph:"⚙", title:"XIX. RODA HELIOS", text:"Putar roda hingga SOL.", cipher:"TARGET: SOL", ans:"SOL", type:"dial", options:["LUNA","SOL","MARS","TERRA"] },
+  { id:20, glyph:"🃏", title:"XX. MEMORI RUNE", text:"Cocokkan 2 pasangan rune.", cipher:"PAIR MATCH: 2/2", ans:"MATCHED", type:"memory", pairs:["ᛟ","ᛏ"] },
+  { id:21, glyph:"⊞", title:"XXI. GRID KUNO", text:"Aktifkan diagonal utama (0,5,10,15).", cipher:"4x4 DIAGONAL", ans:"0,5,10,15", type:"grid" },
+  { id:22, glyph:"𓏤", title:"XXII. MESIR KUNO", text:"Sungai kehidupan Mesir.", cipher:"N-L-I-E (acak)", ans:"NILE", type:"text" },
+  { id:23, glyph:"π", title:"XXIII. KONSTANTA", text:"3 digit awal Pi tanpa koma.", cipher:"3.14...", ans:"314", type:"text" },
+  { id:24, glyph:"Na", title:"XXIV. KIMIA GARAM", text:"Senyawa garam dapur.", cipher:"Na + Cl", ans:"NACL", type:"text" },
+  { id:25, glyph:"🕰", title:"XXV. JAM EKUINOKS", text:"Putar jam ke 12.", cipher:"SOLSTICE -> 12", ans:"12", type:"dial", options:["3","6","9","12"] },
+  { id:26, glyph:"☯", title:"XXVI. KESEIMBANGAN", text:"Lawan dari YIN.", cipher:"YIN / [?]", ans:"YANG", type:"text" },
+  { id:27, glyph:"2^n", title:"XXVII. PANGKAT BINER", text:"Nilai 2 pangkat 8.", cipher:"2^8", ans:"256", type:"text" },
+  { id:28, glyph:"☉", title:"XXVIII. ASTRONOMI", text:"Planet terdekat Matahari.", cipher:"M-E-R-K-U-R-I-U-S (Inggris)", ans:"MERCURY", type:"text" },
+  { id:29, glyph:"∞", title:"XXIX. INFINITAS", text:"Simbol ketakterhinggaan (Latin/Inggris).", cipher:"00 -> [?]", ans:"INFINITY", type:"text" },
+  { id:30, glyph:"◈", title:"XXX. KUNCI PRIMUS", text:"Kunci terakhir inisiasi.", cipher:"EX NIHILO", ans:"OMEGA", type:"text" }
+];
+
+// Daftar Kunci 1-30:
+// 1:LUX 2:3301 3:TAO/DAO 4:144 5:TENET 6:761 7:VOID 8:RUNE 9:12 10:MATCHED
+// 11:0,5,10,15 12:AU 13:10 14:URUK 15:TIMUR 16:HA 17:H2O 18:17 19:SOL 20:MATCHED
+// 21:0,5,10,15 22:NILE 23:314 24:NACL 25:12 26:YANG 27:256 28:MERCURY 29:INFINITY 30:OMEGA
